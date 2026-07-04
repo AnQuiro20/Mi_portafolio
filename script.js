@@ -261,7 +261,7 @@ function initTerminalAnimations() {
 // BARRA DE PROGRESO
 // ===============================
 function setupProgressBar() {
-    const coursesCompleted = 29;
+    const coursesCompleted = 34;
     const totalCourses = 45;
     const percentage = (coursesCompleted / totalCourses) * 100;
     const roundedPercentage = percentage.toFixed(1);
