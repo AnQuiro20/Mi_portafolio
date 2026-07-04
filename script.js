@@ -429,9 +429,9 @@ function initSmoothScroll() {
     });
 }
 
-// ===============================
+// ==============================
 // ANIMACIONES SCROLL
-// ===============================
+// ==============================
 function initScrollAnimations() {
     const elements = document.querySelectorAll('.glass-card, .project-card, .cert-card, .skill-category');
     
