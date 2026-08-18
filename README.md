@@ -1,97 +1,67 @@
-# 💻 Portafolio Web – Andrés Quirós Rojas
+<div align="center">
 
-Portafolio web personal desarrollado con **HTML, CSS y JavaScript**, cuyo objetivo es presentar mi perfil académico, proyectos, certificaciones y habilidades técnicas de forma clara, moderna y profesional.
+# 💻 Andrés Quirós — Developer Portfolio
 
-El diseño está inspirado en una estética tipo **terminal / entorno de desarrollo**, reflejando mi enfoque como estudiante de Ingeniería en Computación y mi interés en el desarrollo de software.
+### A terminal-inspired portfolio for presenting my work, skills, and experience
 
----
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
+![Deployment](https://img.shields.io/badge/Deployment-GitHub_Pages-222?style=flat-square&logo=github&logoColor=white)
 
-## 🎯 Objetivo del proyecto
+[Visit the live portfolio](https://anquiro20.github.io/Mi_portafolio/)
 
-Este portafolio fue creado con el propósito de:
+</div>
 
-- Presentar mi perfil profesional de manera estructurada
-- Centralizar mis proyectos y certificaciones
-- Practicar y demostrar habilidades en desarrollo web frontend
-- Contar con una carta de presentación digital para prácticas profesionales y oportunidades académicas
+This is my personal developer portfolio, built to present my academic background, technical projects, certifications, and software-engineering interests in one place.
 
----
+Its visual language is inspired by terminals and development environments, reflecting my interest in programming while keeping the information accessible to recruiters and other engineers.
 
-## ✨ Características principales
+## Features
 
-- Diseño moderno con temática de programador / terminal
-- Interfaz completamente responsive
-- Animaciones suaves y controladas con JavaScript
-- Barra de progreso animada para el avance académico
-- Secciones bien definidas:
-  - Sobre mí
-  - Formación académica
-  - Proyectos
-  - Certificaciones
-  - Habilidades técnicas
-- Enlaces directos a GitHub, LinkedIn y redes sociales
+- responsive layout for desktop and mobile
+- terminal-inspired visual design
+- JavaScript-driven interactions and animations
+- academic-progress indicator
+- dedicated sections for experience, projects, certifications, and skills
+- direct links to GitHub, LinkedIn, and contact channels
 
----
+## Tech Stack
 
-## 🛠️ Tecnologías utilizadas
+- **HTML5** for semantic content
+- **CSS3** for responsive layouts, visual effects, and animations
+- **Vanilla JavaScript** for interactions
+- **Font Awesome** for icons
+- **Google Fonts** for typography
 
-- **HTML5** – Estructura semántica del sitio
-- **CSS3** – Diseño visual, animaciones y diseño responsivo
-- **JavaScript (Vanilla)** – Interactividad y efectos dinámicos
-- **Font Awesome** – Íconos
-- **Google Fonts** – Tipografías tipo código
+No frontend framework or JavaScript UI library is required.
 
-> No se utilizan frameworks ni librerías externas de JavaScript.
+## Project Structure
 
----
-
-## 📂 Estructura del proyecto
-
+```text
+Mi_portafolio/
+├── index.html
+├── styles.css
+├── script.js
+├── foto2.jpeg
+├── Archivos/
+├── Certificaciones/
+└── README.md
 ```
 
-├── index.html      # Estructura principal del sitio
-├── styles.css      # Estilos y diseño visual
-├── script.js       # Lógica y animaciones
-├── README.md       # Documentación del proyecto
+## Run Locally
 
-````
+```bash
+git clone https://github.com/AnQuiro20/Mi_portafolio.git
+cd Mi_portafolio
+python -m http.server 8000
+```
 
----
+Then visit `http://localhost:8000`, or open `index.html` directly.
 
-## 🚀 Cómo ejecutar el proyecto
+## Author
 
-Puedes verlo gracias a GitHub Pages: https://anquiro20.github.io/Mi_portafolio/ 
+**Andrés Quirós Rojas**  
+Computer Engineering Student — Tecnológico de Costa Rica
 
-1. Clona el repositorio:
-   ```bash
-   git clone https://github.com/AnQuiro20/tu-repositorio.git
-````
-
-2. Abre el archivo `index.html` en tu navegador
-
-No se requiere instalación ni configuración adicional.
-
----
-
-## 📌 Estado del proyecto
-
-✅ Proyecto funcional
-🔧 En constante mejora visual y de contenido
-
----
-
-## 👤 Autor
-
-**Andrés Quirós Rojas**
-Estudiante de Ingeniería en Computación – Instituto Tecnológico de Costa Rica
-
-* GitHub: [https://github.com/AnQuiro20](https://github.com/AnQuiro20)
-* LinkedIn: [https://linkedin.com/in/andres-quirós-b769a0366](https://linkedin.com/in/andres-quirós-b769a0366)
-* Email: [quirosandres230@gmail.com](mailto:quirosandres230@gmail.com)
-
----
-
-## 📄 Nota final
-
-Este portafolio está en evolución constante conforme avanzo en mi formación académica y desarrollo nuevos proyectos.
-
+[GitHub](https://github.com/AnQuiro20) · [LinkedIn](https://www.linkedin.com/in/andres-quirós-b769a0366) · [Email](mailto:quirosandres230@gmail.com)
