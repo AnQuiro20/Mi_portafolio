@@ -107,28 +107,49 @@
         <section id="work" class="section">
             <div class="wrap">
                 <h2 class="section__title">Proyectos</h2>
+                <p class="section__intro">Cada dato técnico de esta sección sale del código de los repositorios.</p>
 
                 <!-- Klass -->
                 <article class="case" id="klass">
                     <div class="case__aside case__aside--forest">
                         <h3 class="case__name">Klass</h3>
                         <p class="case__tagline">Plataforma de gestión escolar para colegios y escuelas.</p>
+                        <ul class="case__nums">
+                            <li><strong>5</strong> módulos de dominio con límites de importación verificados por ESLint</li>
+                            <li><strong>3</strong> jobs de CI: calidad, dependencias y secretos</li>
+                        </ul>
                         <a class="case__url" href="https://klass-tec.vercel.app/" target="_blank" rel="noopener">klass-tec.vercel.app <i class="fas fa-arrow-up-right-from-square"></i></a>
                     </div>
                     <div class="case__body">
                         <dl class="case__facts">
                             <div><dt>Qué es</dt><dd>Aplicación web que reúne matrícula, asistencia, calificaciones y comunicación con las familias, con acceso por roles. Está publicada en Vercel.</dd></div>
-                            <div><dt>Lo técnico</dt>
+                            <div><dt>Arquitectura</dt>
                                 <dd>
                                     <ul class="bullets">
-                                        <li>Código organizado en módulos por dominio: identidad, académico, evaluación, reportes y facturación.</li>
-                                        <li>Base de datos PostgreSQL con migraciones versionadas y decisiones de arquitectura documentadas (ADRs).</li>
-                                        <li>GitHub Actions revisa formato, lint, tipos, pruebas, build, dependencias y secretos en cada pull request.</li>
-                                        <li>Archivo <code>AGENTS.md</code> y skills que definen los estándares para trabajar con agentes de IA.</li>
+                                        <li>Monolito modular en Next.js: identidad, académico, evaluación, reportes y facturación, cada uno con capas de dominio, aplicación e infraestructura.</li>
+                                        <li>Los módulos solo se comunican por su contrato público; ESLint (<code>no-restricted-imports</code>) bloquea las importaciones profundas.</li>
+                                        <li>Decisiones documentadas en ADRs, como el uso de PostgreSQL en Supabase como única plataforma de datos.</li>
                                     </ul>
                                 </dd>
                             </div>
-                            <div><dt>Tecnologías</dt><dd class="stack">Next.js, TypeScript, PostgreSQL, Supabase, Docker, GitHub Actions, Vercel</dd></div>
+                            <div><dt>Datos</dt>
+                                <dd>
+                                    <ul class="bullets">
+                                        <li>PostgreSQL 17 con migraciones versionadas (node-pg-migrate), datos semilla y una prueba de integración del esquema.</li>
+                                        <li>Base de datos local con Docker Compose y credenciales solo por variables de entorno.</li>
+                                    </ul>
+                                </dd>
+                            </div>
+                            <div><dt>Calidad</dt>
+                                <dd>
+                                    <ul class="bullets">
+                                        <li>GitHub Actions en cada pull request: formato, lint, typecheck, pruebas, build, auditoría de dependencias y detección de secretos con gitleaks.</li>
+                                        <li>Desarrollo por historias de usuario (AG-001, AG-002…) con una rama por historia.</li>
+                                        <li><code>AGENTS.md</code> y 7 skills con estándares de arquitectura, pruebas, seguridad multi-tenant e i18n para trabajar con agentes de IA.</li>
+                                    </ul>
+                                </dd>
+                            </div>
+                            <div><dt>Tecnologías</dt><dd class="stack">Next.js, TypeScript (strict), PostgreSQL, Supabase, Docker, GitHub Actions, Vercel</dd></div>
                         </dl>
                         <div class="case__links">
                             <a href="https://klass-tec.vercel.app/" target="_blank" rel="noopener" class="btn btn--primary">Abrir Klass</a>
@@ -142,21 +163,26 @@
                     <div class="case__aside case__aside--sage">
                         <h3 class="case__name case__name--sm">Gestión veterinaria</h3>
                         <p class="case__tagline">Proyecto del curso Introducción al Desarrollo de Páginas Web, 2026.</p>
-                        <p class="case__metric"><strong>100+</strong> archivos de pruebas end-to-end con Playwright en el repositorio</p>
+                        <ul class="case__nums case__nums--dark">
+                            <li><strong>5</strong> roles: suscriptor, veterinario, secretaría, cliente y SuperAdmin</li>
+                            <li><strong>49</strong> endpoints de API en Next.js</li>
+                            <li><strong>107</strong> specs end-to-end con Playwright</li>
+                        </ul>
                     </div>
                     <div class="case__body">
                         <dl class="case__facts">
                             <div><dt>Qué es</dt><dd>Sistema web para clínicas veterinarias con sitio público, panel de suscriptor, módulos de veterinario y secretaría, portal de clientes y SuperAdmin.</dd></div>
-                            <div><dt>Lo técnico</dt>
+                            <div><dt>Funciones</dt><dd>Agenda de citas y bloqueos de horario, consultas con archivos adjuntos, recetas en PDF, control de vacunas, notificaciones y activación de cuentas por correo.</dd></div>
+                            <div><dt>Seguridad</dt>
                                 <dd>
                                     <ul class="bullets">
-                                        <li>Agenda de citas, consultas, recetas en PDF y control de vacunas.</li>
-                                        <li>Pruebas unitarias con Vitest y pruebas end-to-end con Playwright.</li>
-                                        <li>Estándares de componentes, estado y API escritos como skills para agentes de IA.</li>
+                                        <li>Reglas de Firestore por rol con custom claims, que aíslan los datos de cada clínica (multi-tenant).</li>
+                                        <li>Proxy de Next.js que verifica la cookie de sesión antes de cada página protegida y aplica Content Security Policy con nonce.</li>
                                     </ul>
                                 </dd>
                             </div>
-                            <div><dt>Tecnologías</dt><dd class="stack">Next.js 16, React 19, TypeScript, Tailwind CSS, Redux Toolkit, Firebase</dd></div>
+                            <div><dt>Pruebas</dt><dd>Pruebas unitarias con Vitest junto a cada componente y pruebas end-to-end con Playwright en escritorio y móvil.</dd></div>
+                            <div><dt>Tecnologías</dt><dd class="stack">Next.js 16, React 19, TypeScript, Tailwind CSS 4, Redux Toolkit, Firebase Auth y Firestore, firebase-admin, pdf-lib, Nodemailer</dd></div>
                         </dl>
                         <p class="case__note"><i class="fas fa-lock"></i> El repositorio es privado por ser un proyecto de curso.</p>
                     </div>
@@ -164,27 +190,43 @@
 
                 <div class="pair">
                     <article class="tile tile--ink" id="monkey">
+                        <p class="tile__ctx">Curso de Compiladores e Intérpretes, TEC</p>
                         <h3>MonkeyCompiler</h3>
-                        <p>Compilador para el lenguaje Monkey con análisis léxico, sintáctico y semántico, árbol de sintaxis (AST) y una máquina virtual.</p>
-                        <p class="stack stack--light">C#, .NET 8, ANTLR4</p>
+                        <p>Compilador para el lenguaje Monkey, desde el código fuente hasta la ejecución.</p>
+                        <ul class="tile__list">
+                            <li>Lexer y parser con ANTLR4; AST construido con el patrón Visitor.</li>
+                            <li>Tablas de símbolos jerárquicas y verificación de tipos, con errores por línea y columna.</li>
+                            <li>Representación intermedia ejecutada en una máquina virtual de pila propia.</li>
+                            <li>Backend alternativo que genera CIL con <code>Reflection.Emit</code>.</li>
+                            <li>Interfaz de escritorio en Python y Tkinter conectada al compilador.</li>
+                        </ul>
+                        <p class="stack stack--light">C#, .NET 8, ANTLR4, Python</p>
                         <a href="https://github.com/AnQuiro20/MonkeyCompiler" target="_blank" rel="noopener" class="tile__link"><i class="fab fa-github"></i> Código</a>
                     </article>
                     <article class="tile tile--sky" id="ml">
+                        <p class="tile__ctx">Proyecto personal de Machine Learning</p>
                         <h3>Students Performance</h3>
-                        <p>Modelo de Machine Learning que predice el rendimiento en matemáticas, con validación cruzada, interpretación con SHAP y un dashboard en Streamlit.</p>
-                        <p class="stack stack--light">Python, Scikit-learn, SHAP, Streamlit</p>
+                        <p>Modelos de regresión que estiman la nota de matemáticas a partir de datos de estudiantes.</p>
+                        <ul class="tile__list">
+                            <li>Pipeline con <code>ColumnTransformer</code>, <code>StandardScaler</code> y <code>OneHotEncoder</code>.</li>
+                            <li>Regresión lineal frente a Random Forest con validación cruzada de 5 particiones.</li>
+                            <li>Evaluación con R², MAE y RMSE; interpretación con SHAP.</li>
+                            <li>Dashboard en Streamlit y reportes PDF con ReportLab.</li>
+                            <li>Pruebas con unittest ejecutadas en GitHub Actions.</li>
+                        </ul>
+                        <p class="stack stack--light">Python, Scikit-learn, SHAP, Streamlit, Plotly</p>
                         <a href="https://github.com/AnQuiro20/students-performance-ml-dashboard" target="_blank" rel="noopener" class="tile__link"><i class="fab fa-github"></i> Código</a>
                     </article>
                 </div>
 
                 <h3 class="subtitle">Otros proyectos</h3>
                 <ul class="more">
-                    <li><a href="https://github.com/AnQuiro20/embedded-projects" target="_blank" rel="noopener"><strong>Sistemas embebidos</strong><span>Radar de distancia, estación meteorológica web con ESP32 y alarma por sonido.</span></a></li>
-                    <li><a href="https://github.com/AnQuiro20/FincaQR" target="_blank" rel="noopener"><strong>FincaQR</strong><span>Registro y gestión de ganado con base de datos en la nube.</span></a></li>
-                    <li><a href="https://github.com/AnQuiro20/FitTrack" target="_blank" rel="noopener"><strong>FitTrack Diario</strong><span>Seguimiento de progreso físico sincronizado con Firestore.</span></a></li>
-                    <li><a href="https://github.com/AnQuiro20/Dashboard-de-compras-online" target="_blank" rel="noopener"><strong>Dashboard de compras</strong><span>Análisis de hábitos de compra en e-commerce con Streamlit y Plotly.</span></a></li>
-                    <li><a href="https://github.com/AnQuiro20/Meeting-Recording-System-with-Voice-Recognition" target="_blank" rel="noopener"><strong>Minutas por voz</strong><span>Registro de reuniones con reconocimiento de voz y reportes automáticos.</span></a></li>
-                    <li><a href="https://github.com/AnQuiro20/Time-is-Money-Prototipo" target="_blank" rel="noopener"><strong>Time is Money</strong><span>Convierte gastos en horas de trabajo con Canvas API y LocalStorage.</span></a></li>
+                    <li><a href="https://github.com/AnQuiro20/embedded-projects" target="_blank" rel="noopener"><strong>Sistemas embebidos</strong><span>Radar de distancia, estación meteorológica web con ESP32 y alarma por sonido.</span><em>C/C++, Arduino, ESP32, nRF5340</em></a></li>
+                    <li><a href="https://github.com/AnQuiro20/FincaQR" target="_blank" rel="noopener"><strong>FincaQR</strong><span>Gestión de ganado: animales, preñeces, partos, vacunas y estadísticas del hato.</span><em>JavaScript, Supabase</em></a></li>
+                    <li><a href="https://github.com/AnQuiro20/FitTrack" target="_blank" rel="noopener"><strong>FitTrack Diario</strong><span>Registro de progreso físico y actividad con estadísticas en tiempo real.</span><em>JavaScript, Firebase, Firestore</em></a></li>
+                    <li><a href="https://github.com/AnQuiro20/Dashboard-de-compras-online" target="_blank" rel="noopener"><strong>Dashboard de compras</strong><span>Análisis y visualización de hábitos de compra en e-commerce.</span><em>Python, Streamlit, Pandas, Plotly</em></a></li>
+                    <li><a href="https://github.com/AnQuiro20/Meeting-Recording-System-with-Voice-Recognition" target="_blank" rel="noopener"><strong>Minutas por voz</strong><span>Registro de reuniones con reconocimiento de voz y reportes.</span><em>Python, SpeechRecognition</em></a></li>
+                    <li><a href="https://github.com/AnQuiro20/Time-is-Money-Prototipo" target="_blank" rel="noopener"><strong>Time is Money</strong><span>Convierte gastos en horas de trabajo según la tarifa del usuario.</span><em>JavaScript, Canvas API, LocalStorage</em></a></li>
                 </ul>
             </div>
         </section>
@@ -231,30 +273,52 @@
         <section id="skills" class="section">
             <div class="wrap">
                 <h2 class="section__title">Habilidades técnicas</h2>
+                <p class="section__intro">Agrupadas por área, con el proyecto donde las apliqué.</p>
                 <div class="skills">
                     <div class="skill">
-                        <h3>Frontend</h3>
-                        <p>Next.js, React, TypeScript, Tailwind CSS, Redux Toolkit</p>
+                        <h3>Desarrollo web</h3>
+                        <p>Next.js (App Router, rutas de API, proxy), React, TypeScript estricto, Tailwind CSS, Redux Toolkit, JavaScript sin frameworks.</p>
+                        <p class="skill__where">Klass, Gestión veterinaria, FincaQR</p>
                     </div>
                     <div class="skill">
                         <h3>Backend y datos</h3>
-                        <p>REST APIs, PostgreSQL, Supabase, Firebase, .NET</p>
+                        <p>APIs REST, PostgreSQL con migraciones versionadas, Supabase, Firebase Auth y Firestore, reglas de seguridad por rol, generación de PDF y envío de correos.</p>
+                        <p class="skill__where">Klass, Gestión veterinaria, FincaQR</p>
                     </div>
                     <div class="skill">
-                        <h3>Pruebas y herramientas</h3>
-                        <p>Vitest, Playwright, GitHub Actions, Docker, ESLint, Git</p>
+                        <h3>Arquitectura</h3>
+                        <p>Monolito modular por dominios, contratos públicos entre módulos, registros de decisiones (ADR), patrón Visitor.</p>
+                        <p class="skill__where">Klass, MonkeyCompiler</p>
                     </div>
                     <div class="skill">
-                        <h3>Agentes de IA</h3>
-                        <p>Claude Code, Agent Skills, AGENTS.md, GitHub Copilot</p>
+                        <h3>Pruebas y CI/CD</h3>
+                        <p>Vitest, Playwright en escritorio y móvil, unittest, GitHub Actions, auditoría de dependencias, detección de secretos con gitleaks, ESLint y Prettier.</p>
+                        <p class="skill__where">Klass, Gestión veterinaria, Students Performance</p>
                     </div>
                     <div class="skill">
-                        <h3>Datos y ML</h3>
-                        <p>Python, Scikit-learn, TensorFlow, Pandas, SHAP</p>
+                        <h3>Trabajo con agentes de IA</h3>
+                        <p>Claude Code y GitHub Copilot guiados por <code>AGENTS.md</code> y skills que definen arquitectura, pruebas, seguridad y estilo de código.</p>
+                        <p class="skill__where">Klass, Gestión veterinaria</p>
                     </div>
                     <div class="skill">
-                        <h3>Otros lenguajes</h3>
-                        <p>Java, C#, C++, ANTLR4, Arduino</p>
+                        <h3>Machine Learning</h3>
+                        <p>Python, Pandas, Scikit-learn (pipelines, validación cruzada, regresión), SHAP, Streamlit y Plotly. TensorFlow en la certificación de Deep Learning de K-LAB.</p>
+                        <p class="skill__where">Students Performance, Dashboard de compras</p>
+                    </div>
+                    <div class="skill">
+                        <h3>Compiladores y lenguajes</h3>
+                        <p>C# y .NET 8, ANTLR4, tablas de símbolos, verificación de tipos, máquinas virtuales de pila, CIL. También Java y C++.</p>
+                        <p class="skill__where">MonkeyCompiler</p>
+                    </div>
+                    <div class="skill">
+                        <h3>Sistemas embebidos</h3>
+                        <p>Arduino, ESP32 y nRF5340: sensores, pantallas OLED, interfaces web embebidas y comunicación serial.</p>
+                        <p class="skill__where">Embedded Systems Projects</p>
+                    </div>
+                    <div class="skill">
+                        <h3>Cloud y seguridad</h3>
+                        <p>Fundamentos de Azure, AWS y Azure Machine Learning; ciberseguridad e IoT security a nivel de certificación.</p>
+                        <p class="skill__where skill__where--cert">Certificaciones de Microsoft, AWS y LinkedIn Learning</p>
                     </div>
                 </div>
             </div>
