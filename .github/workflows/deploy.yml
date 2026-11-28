@@ -1,26 +1,28 @@
 name: CI y despliegue
 
+# Verifica cada pull request y publica cada push a main en la rama gh-pages,
+# que GitHub Pages sirve con su publicador integrado (Settings → Pages →
+# "Deploy from a branch" → gh-pages / root).
+# Mientras Actions no esté disponible, se publica a mano con `npm run deploy`.
+
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 concurrency:
-  group: pages-${{ github.ref }}
+  group: deploy-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
-    name: Lint, tipos y build
+    name: Lint, tipos, build y publicación
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       NEXT_TELEMETRY_DISABLED: 1
-      # GitHub Pages sirve el sitio en https://anquiro20.github.io/Mi_portafolio
-      NEXT_PUBLIC_BASE_PATH: /Mi_portafolio
     steps:
       - uses: actions/checkout@v4
 
@@ -34,23 +36,9 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
 
-      - name: Subir sitio estático
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+      - name: Publicar en la rama gh-pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          path: out
-
-  deploy:
-    name: Publicar en GitHub Pages
-    if: github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          folder: out
+          branch: gh-pages

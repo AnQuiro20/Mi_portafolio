@@ -72,15 +72,17 @@ Requiere Node.js 20 o superior.
 ```bash
 npm install
 npm run dev        # http://localhost:3000/es/
-npm run verify     # lint + typecheck + build
+npm run verify     # lint + typecheck + build (genera /out)
 ```
 
 ## Despliegue
 
-Cada push a `main` ejecuta [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): lint, typecheck,
-build estático y publicación en GitHub Pages. Los pull requests ejecutan las mismas verificaciones sin publicar.
+GitHub Pages sirve la rama `gh-pages` (Settings → Pages → *Deploy from a branch* → `gh-pages` / root),
+que contiene solo el sitio compilado.
 
-En **Settings → Pages**, la fuente debe ser **GitHub Actions**.
+- **Automático:** cada push a `main` ejecuta [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
+  (lint, typecheck, build) y publica en `gh-pages`. Los pull requests solo se verifican.
+- **Manual:** `npm run deploy` hace lo mismo desde tu computadora.
 
 ## Autor
 
