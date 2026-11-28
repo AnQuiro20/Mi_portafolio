@@ -1,0 +1,47 @@
+.section {
+  padding: 6rem 0;
+}
+
+.divided {
+  border-top: 1px solid var(--line);
+}
+
+.sage {
+  background: var(--sage);
+}
+
+.forest {
+  background: var(--forest);
+  color: var(--white);
+}
+
+.headerWithAction {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.intro {
+  margin-top: 0.6rem;
+  color: var(--ink-2);
+  font-size: 1.05rem;
+}
+
+.forest .intro {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+@media (max-width: 680px) {
+  .section {
+    padding: 4.5rem 0;
+  }
+}

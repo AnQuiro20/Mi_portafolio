@@ -1,0 +1,17 @@
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  z-index: 110;
+  transform: translate(-50%, 200%);
+  background: var(--gold);
+  color: var(--ink);
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: transform 0.25s;
+}
+
+.visible {
+  transform: translate(-50%, 0);
+}

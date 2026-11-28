@@ -1,0 +1,37 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.list li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 2px;
+}
+
+.dark li::before {
+  background: var(--gold-2);
+}
+
+.light li {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.96rem;
+}
+
+.light li::before {
+  background: var(--gold);
+}
+
+.light code {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+}

@@ -1,0 +1,44 @@
+name: CI y despliegue
+
+# Verifica cada pull request y publica cada push a main en la rama gh-pages,
+# que GitHub Pages sirve con su publicador integrado (Settings → Pages →
+# "Deploy from a branch" → gh-pages / root).
+# Mientras Actions no esté disponible, se publica a mano con `npm run deploy`.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Lint, tipos, build y publicación
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+
+      - name: Publicar en la rama gh-pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: out
+          branch: gh-pages
