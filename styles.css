@@ -93,7 +93,7 @@ code { font-family: var(--mono); font-size: .86em; background: var(--bg-alt); bo
 .highlights li::before { content: ''; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: 1.1rem; }
 .tags li { font-family: var(--mono); font-size: .74rem; color: var(--text-2); background: var(--bg-alt); padding: .2rem .5rem; border-radius: 4px; }
-.fproject__links { margin-top: auto; padding-top: 1.2rem; }
+.fproject__links { margin-top: auto; padding-top: 1.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; }
 .link { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; font-size: .92rem; color: var(--accent); }
 .link:hover { text-decoration: underline; }
 .muted-note { font-size: .85rem; color: var(--muted); }
