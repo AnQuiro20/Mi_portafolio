@@ -32,10 +32,10 @@
             <a href="#top" class="nav__logo">Andrés Quirós</a>
             <ul class="nav__menu" id="nav-menu">
                 <li><a href="#work" class="nav__link">Proyectos</a></li>
-                <li><a href="#about" class="nav__link">Perfil</a></li>
                 <li><a href="#skills" class="nav__link">Habilidades</a></li>
-                <li><a href="#github" class="nav__link">GitHub</a></li>
+                <li><a href="#about" class="nav__link">Perfil</a></li>
                 <li><a href="#certifications" class="nav__link">Certificaciones</a></li>
+                <li><a href="#github" class="nav__link">GitHub</a></li>
                 <li><a href="#contact" class="nav__link nav__link--cta">Contacto</a></li>
             </ul>
             <button class="nav__toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
@@ -71,34 +71,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Índice de trabajo seleccionado -->
-            <ol class="index" aria-label="Trabajo seleccionado">
-                <li>
-                    <a href="#klass">
-                        <span class="index__name">Klass</span>
-                        <span class="index__what">Plataforma de gestión escolar, publicada en Vercel</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#vet">
-                        <span class="index__name">Gestión veterinaria</span>
-                        <span class="index__what">Sistema web para clínicas veterinarias, proyecto de curso</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#monkey">
-                        <span class="index__name">MonkeyCompiler</span>
-                        <span class="index__what">Compilador con máquina virtual propia</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#ml">
-                        <span class="index__name">Students Performance</span>
-                        <span class="index__what">Modelo de Machine Learning con dashboard</span>
-                    </a>
-                </li>
-            </ol>
         </div>
     </header>
 
@@ -231,44 +203,6 @@
             </div>
         </section>
 
-        <!-- ================= ABOUT ================= -->
-        <section id="about" class="section section--sage">
-            <div class="wrap about">
-                <div class="about__text">
-                    <h2 class="section__title">Perfil</h2>
-                    <p>
-                        Soy estudiante de Ingeniería en Computación en el Tecnológico de Costa Rica. Me interesa
-                        sobre todo el desarrollo backend y web, y he hecho proyectos de compiladores, APIs,
-                        aplicaciones web y Machine Learning.
-                    </p>
-                    <p>
-                        En los proyectos de este semestre trabajé con historias de usuario, ramas por
-                        funcionalidad, pull requests e integración continua en GitHub Actions. También
-                        aprendí a trabajar con agentes de IA como Claude Code y GitHub Copilot, usando
-                        archivos <code>AGENTS.md</code> y skills que definen los estándares de cada proyecto.
-                    </p>
-                    <p>
-                        Complemento lo que aprendo en la carrera con certificaciones en cloud, IA, datos y
-                        ciberseguridad.
-                    </p>
-                </div>
-                <div class="about__side">
-                    <h3 class="about__label">Formación</h3>
-                    <p class="about__strong">Ingeniería en Computación</p>
-                    <p>Tecnológico de Costa Rica, 2023 a la actualidad</p>
-
-                    <h3 class="about__label">Idiomas</h3>
-                    <p>Español nativo, inglés A2/B1</p>
-
-                    <h3 class="about__label">Ubicación</h3>
-                    <p>San Carlos, Costa Rica</p>
-
-                    <h3 class="about__label">Voluntariado</h3>
-                    <p>Voluntario internacional, Campeonato Mundial Universitario de Ciclismo FISU 2024</p>
-                </div>
-            </div>
-        </section>
-
         <!-- ================= SKILLS ================= -->
         <section id="skills" class="section">
             <div class="wrap">
@@ -324,20 +258,41 @@
             </div>
         </section>
 
-        <!-- ================= GITHUB ================= -->
-        <section id="github" class="section section--forest">
-            <div class="wrap">
-                <div class="gh__head">
-                    <div>
-                        <h2 class="section__title">GitHub</h2>
-                        <p class="section__intro">Repositorios con actividad reciente, cargados en vivo.</p>
-                    </div>
-                    <a href="https://github.com/AnQuiro20" target="_blank" rel="noopener" class="btn btn--gold"><i class="fab fa-github"></i> @AnQuiro20</a>
+        <!-- ================= ABOUT ================= -->
+        <section id="about" class="section section--sage">
+            <div class="wrap about">
+                <div class="about__text">
+                    <h2 class="section__title">Perfil</h2>
+                    <p>
+                        Soy estudiante de Ingeniería en Computación en el Tecnológico de Costa Rica. Me interesa
+                        sobre todo el desarrollo backend y web, y he hecho proyectos de compiladores, APIs,
+                        aplicaciones web y Machine Learning.
+                    </p>
+                    <p>
+                        En los proyectos de este semestre trabajé con historias de usuario, ramas por
+                        funcionalidad, pull requests e integración continua en GitHub Actions. También
+                        aprendí a trabajar con agentes de IA como Claude Code y GitHub Copilot, usando
+                        archivos <code>AGENTS.md</code> y skills que definen los estándares de cada proyecto.
+                    </p>
+                    <p>
+                        Complemento lo que aprendo en la carrera con certificaciones en cloud, IA, datos y
+                        ciberseguridad.
+                    </p>
                 </div>
-                <div class="gh-chart">
-                    <img src="https://ghchart.rshah.org/13453B/AnQuiro20" alt="Gráfico de contribuciones de AnQuiro20 en GitHub" loading="lazy" onerror="this.parentElement.remove()">
+                <div class="about__side">
+                    <h3 class="about__label">Formación</h3>
+                    <p class="about__strong">Ingeniería en Computación</p>
+                    <p>Tecnológico de Costa Rica, 2023 a la actualidad</p>
+
+                    <h3 class="about__label">Idiomas</h3>
+                    <p>Español nativo, inglés A2/B1</p>
+
+                    <h3 class="about__label">Ubicación</h3>
+                    <p>San Carlos, Costa Rica</p>
+
+                    <h3 class="about__label">Voluntariado</h3>
+                    <p>Voluntario internacional, Campeonato Mundial Universitario de Ciclismo FISU 2024</p>
                 </div>
-                <div class="repos" id="repos" aria-live="polite"></div>
             </div>
         </section>
 
@@ -372,6 +327,23 @@
                 <button class="btn btn--quiet certs__toggle" id="certs-toggle" aria-expanded="false" aria-controls="certs-more">
                     <span>Ver las 12 restantes</span>
                 </button>
+            </div>
+        </section>
+
+        <!-- ================= GITHUB ================= -->
+        <section id="github" class="section section--forest">
+            <div class="wrap">
+                <div class="gh__head">
+                    <div>
+                        <h2 class="section__title">GitHub</h2>
+                        <p class="section__intro">Repositorios con actividad reciente, cargados en vivo.</p>
+                    </div>
+                    <a href="https://github.com/AnQuiro20" target="_blank" rel="noopener" class="btn btn--gold"><i class="fab fa-github"></i> @AnQuiro20</a>
+                </div>
+                <div class="gh-chart">
+                    <img src="https://ghchart.rshah.org/13453B/AnQuiro20" alt="Gráfico de contribuciones de AnQuiro20 en GitHub" loading="lazy" onerror="this.parentElement.remove()">
+                </div>
+                <div class="repos" id="repos" aria-live="polite"></div>
             </div>
         </section>
 

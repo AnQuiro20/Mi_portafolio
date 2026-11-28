@@ -19,7 +19,7 @@ It highlights my most recent work (SaaS products built with Next.js, TypeScript,
 
 ## Features
 
-- typographic name hero, project index and project case studies based on real work
+- typographic name hero and project case studies based on real work
 - featured projects, including Klass with a live demo
 - live GitHub section (contribution chart and latest repositories via the GitHub API)
 - skills table, academic progress, certificate viewer, and EmailJS contact form
