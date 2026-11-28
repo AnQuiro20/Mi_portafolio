@@ -4,846 +4,629 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Andrés Quirós Rojas | Ingeniería en Computación</title>
+    <title>Andrés Quirós Rojas | Software Engineer en formación</title>
     <meta name="description"
-        content="Portafolio profesional de Andrés Quirós Rojas, estudiante de Ingeniería en Computación en el Tecnológico de Costa Rica. Proyectos, certificaciones y habilidades técnicas." />
+        content="Portafolio de Andrés Quirós Rojas, estudiante de Ingeniería en Computación (TEC, Costa Rica) en último año, enfocado en desarrollo full stack con Next.js y TypeScript, CI/CD y agentes de IA. Buscando práctica profesional." />
     <meta name="keywords"
-        content="desarrollador, portafolio, ingeniería en computación, TEC, Costa Rica, programador" />
+        content="Andrés Quirós, portafolio, ingeniería en computación, TEC, Costa Rica, backend, machine learning, prácticas, internship" />
+    <meta name="theme-color" content="#07070d" />
 
-    <!-- Favicon (recomiendo generar uno en favicon.io) -->
-    <link rel="icon" type="image/png" href="favicon.png" />
+    <!-- Open Graph: vista previa al compartir el enlace en LinkedIn / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Andrés Quirós Rojas — Software Engineer en formación" />
+    <meta property="og:description"
+        content="Full Stack · Agentes de IA · CI/CD. Estudiante de último año de Ingeniería en Computación en el TEC, buscando práctica profesional." />
+    <meta property="og:image" content="https://anquiro20.github.io/Mi_portafolio/foto2.jpeg" />
+    <meta property="og:url" content="https://anquiro20.github.io/Mi_portafolio/" />
 
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet" />
-
-    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
-    <!-- Canvas para efecto de partículas (fondo dinámico) -->
-    <canvas id="particles-canvas"></canvas>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow--2" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Header/Navegación -->
-    <nav class="navbar">
-        <div class="container nav-container">
-            <a href="#" class="logo">&lt;AnQuiRo/&gt;</a>
-            <ul class="nav-menu">
-                <li><a href="#about" class="nav-link">// sobre-mi</a></li>
-                <li><a href="#projects" class="nav-link">// proyectos</a></li>
-                <li><a href="#certifications" class="nav-link">// certificaciones</a></li>
-                <li><a href="#skills" class="nav-link">// habilidades</a></li>
+    <!-- ================= NAV ================= -->
+    <nav class="nav" id="nav">
+        <div class="container nav__inner">
+            <a href="#top" class="nav__logo" aria-label="Inicio">
+                <span class="nav__logo-mark">AQ</span>
+                <span class="nav__logo-text">andres<span class="accent">.dev</span></span>
+            </a>
+            <ul class="nav__menu" id="nav-menu">
+                <li><a href="#about" class="nav__link">Sobre mí</a></li>
+                <li><a href="#projects" class="nav__link">Proyectos</a></li>
+                <li><a href="#ai" class="nav__link">IA</a></li>
+                <li><a href="#github" class="nav__link">GitHub</a></li>
+                <li><a href="#skills" class="nav__link">Stack</a></li>
+                <li><a href="#certifications" class="nav__link">Certificaciones</a></li>
+                <li><a href="#contact" class="nav__link nav__link--cta">Contacto</a></li>
             </ul>
-            <div class="nav-toggle" id="nav-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+            <button class="nav__toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+                <span></span><span></span>
+            </button>
         </div>
     </nav>
 
-    <header>
-        <div class="container header-content">
-            <div class="profile-wrapper">
-                <div class="profile-img-container">
-                    <img src="foto2.jpeg" alt="Andrés Quirós Rojas - Estudiante de Ingeniería en Computación"
-                        class="profile-img" width="200" height="200" />
-                    </div>
-                </div>
-            
+    <!-- ================= HERO ================= -->
+    <header class="hero" id="top">
+        <div class="container hero__inner">
+            <div class="hero__text">
+                <a href="#contact" class="status-pill">
+                    <span class="status-pill__dot"></span>
+                    Disponible para práctica profesional
+                </a>
 
-            <div class="header-text">
-                <h1>
-                    <span class="greeting">&lt;h1&gt;</span>
-                    Andrés Quirós Rojas
-                    <span class="greeting">&lt;/h1&gt;</span>
+                <h1 class="hero__title">
+                    Hola, soy <span class="gradient-text">Andrés Quirós</span>.<br>
+                    Construyo <span class="rotator" id="rotator" aria-live="polite">backends sólidos</span>
                 </h1>
-                <p class="subtitle">Estudiante de Ingeniería en Computación <span class="blinking-cursor">|</span></p>
-                <p class="location"><i class="fas fa-map-marker-alt"></i> San Carlos, Costa Rica · Tecnológico de Costa
-                    Rica</p>
 
-                <div class="cta-buttons">
-                    <a href="#contact" class="btn btn-primary">
-                        <i class="fas fa-paper-plane"></i> Contactarme
+                <p class="hero__lead">
+                    Estudiante de último año de <strong>Ingeniería en Computación</strong> en el
+                    Tecnológico de Costa Rica. Construyo productos <strong>full stack</strong> con
+                    Next.js y TypeScript, trabajo con <strong>CI/CD, pruebas automatizadas</strong> y
+                    flujos de desarrollo con <strong>agentes de IA</strong>, y tengo base en
+                    Machine Learning y sistemas.
+                </p>
+
+                <div class="hero__actions">
+                    <a href="#projects" class="btn btn--primary">
+                        Ver proyectos <i class="fas fa-arrow-right"></i>
                     </a>
-                    <a href="Archivos/CV.pdf" class="btn btn-outline" download>
-                        <i class="fas fa-download"></i> Descargar CV
+                    <a href="https://github.com/AnQuiro20" target="_blank" rel="noopener" class="btn btn--ghost">
+                        <i class="fab fa-github"></i> Mi GitHub
+                    </a>
+                    <a href="Archivos/CV.pdf" class="btn btn--ghost" download>
+                        <i class="fas fa-file-arrow-down"></i> CV
                     </a>
                 </div>
 
-                <div class="social-links">
-                    <a href="mailto:quirosandres230@gmail.com" aria-label="Enviar correo" class="social-link">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                    <a href="https://github.com/AnQuiro20" target="_blank" aria-label="GitHub" class="social-link">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://linkedin.com/in/andres-quirós-b769a0366" target="_blank" aria-label="LinkedIn"
-                        class="social-link">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                    <a href="https://www.instagram.com/andresquirosrojas/" target="_blank" aria-label="Instagram"
-                        class="social-link">
-                        <i class="fab fa-instagram"></i>
-                    </a>
+                <div class="hero__social">
+                    <a href="https://github.com/AnQuiro20" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/andres-quir%C3%B3s-b769a0366" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="mailto:quirosandres230@gmail.com" aria-label="Correo"><i class="fas fa-envelope"></i></a>
+                    <span class="hero__location"><i class="fas fa-location-dot"></i> San Carlos, Costa Rica</span>
+                </div>
+            </div>
+
+            <div class="hero__visual">
+                <div class="profile-card tilt">
+                    <div class="profile-card__ring"></div>
+                    <img src="foto2.jpeg" alt="Andrés Quirós Rojas" class="profile-card__img" width="320" height="320" />
+                    <div class="floating-chip floating-chip--1"><i class="fab fa-react"></i> Next.js</div>
+                    <div class="floating-chip floating-chip--2"><i class="fas fa-robot"></i> AI Agents</div>
+                    <div class="floating-chip floating-chip--3"><i class="fas fa-code"></i> TypeScript</div>
+                </div>
+
+                <div class="terminal">
+                    <div class="terminal__bar">
+                        <span></span><span></span><span></span>
+                        <p>~/andres — zsh</p>
+                    </div>
+                    <pre class="terminal__body" id="terminal"></pre>
                 </div>
             </div>
         </div>
+
+        <a href="#about" class="scroll-hint" aria-label="Bajar">
+            <span></span>
+        </a>
     </header>
 
-    <main class="container">
-        <!-- Sección Sobre Mí mejorada -->
-        <section id="about" class="about glass-card">
-            <h2>Sobre Mí</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="about-intro">
-                        <span class="highlight">&gt; _</span> Hola, soy Andrés, un apasionado por la tecnología y la
-                        innovación.
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+            <span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Redux Toolkit</span><span>Firebase</span><span>PostgreSQL</span><span>Vitest</span><span>Playwright</span><span>GitHub Actions</span><span>Claude Code</span><span>Agent Skills</span><span>Python</span><span>Scikit-learn</span><span>C#</span><span>Java</span>
+            <span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Redux Toolkit</span><span>Firebase</span><span>PostgreSQL</span><span>Vitest</span><span>Playwright</span><span>GitHub Actions</span><span>Claude Code</span><span>Agent Skills</span><span>Python</span><span>Scikit-learn</span><span>C#</span><span>Java</span>
+        </div>
+    </div>
+
+    <main>
+        <!-- ================= ABOUT (BENTO) ================= -->
+        <section id="about" class="section container">
+            <div class="section__head reveal">
+                <span class="section__tag">01 — Sobre mí</span>
+                <h2 class="section__title">Ingeniería con enfoque en<br><span class="gradient-text">sistemas que escalan</span></h2>
+            </div>
+
+            <div class="bento">
+                <article class="bento__item bento__item--wide card reveal">
+                    <h3><i class="fas fa-user-astronaut"></i> Quién soy</h3>
+                    <p>
+                        Estoy en la recta final de la carrera. Este semestre trabajé en productos SaaS reales
+                        con <strong>Next.js, TypeScript y Firebase/PostgreSQL</strong>, siguiendo un flujo
+                        profesional: historias de usuario, ramas por feature, pull requests, CI con
+                        quality gates y cientos de pruebas automatizadas. También diseño
+                        <strong>skills y contratos para agentes de IA</strong> (AGENTS.md, SKILL.md) que
+                        mantienen la calidad del código cuando trabajo con Claude Code o Copilot.
                     </p>
-                    <div class="code-block">
-                        <pre><span class="code-line">const</span> andres = {</pre>
-                        <pre>  <span class="code-property">rol</span>: <span class="code-string">"Estudiante de Ingeniería en Computación"</span>,</pre>
-                        <pre>  <span class="code-property">universidad</span>: <span class="code-string">"Instituto Tecnológico de Costa Rica"</span>,</pre>
-                        <pre>  <span class="code-property">ubicación</span>: <span class="code-string">"San Carlos, Costa Rica"</span>,</pre>
-                        <pre>  <span class="code-property">pasiones</span>: [</pre>
-                        <pre>    <span class="code-string">"Desarrollo de Software"</span>,</pre>
-                        <pre>    <span class="code-string">"Inteligencia Artificial"</span>,</pre>
-                        <pre>    <span class="code-string">"Arquitectura de Sistemas"</span></pre>
-                        <pre>  ],</pre>
-                        <pre>  <span class="code-property">aprendiendo</span>: <span class="code-string">"Machine Learning & Cloud Computing"</span></pre>
-                        <pre>};</pre>
+                    <p>
+                        Busco una <strong>práctica profesional</strong> donde pueda aportar desde el primer
+                        día y seguir creciendo junto a un equipo de ingeniería.
+                    </p>
+                </article>
+
+                <article class="bento__item card card--stat reveal">
+                    <span class="stat__num" data-count="12">0</span><span class="stat__plus">+</span>
+                    <span class="stat__label">Repositorios en GitHub</span>
+                </article>
+
+                <article class="bento__item card card--stat reveal">
+                    <span class="stat__num" data-count="100">0</span><span class="stat__plus">+</span>
+                    <span class="stat__label">Escenarios E2E con Playwright en un solo proyecto</span>
+                </article>
+
+                <article class="bento__item bento__item--wide card reveal">
+                    <h3><i class="fas fa-graduation-cap"></i> Tecnológico de Costa Rica</h3>
+                    <p class="muted">Ingeniería en Computación · 2023 — Presente</p>
+                    <div class="progress" id="progress">
+                        <div class="progress__head">
+                            <span>Avance de carrera</span>
+                            <strong><span id="progress-value">0</span>%</strong>
+                        </div>
+                        <div class="progress__bar"><div class="progress__fill" id="progress-fill"></div></div>
+                        <div class="progress__meta">
+                            <span><i class="fas fa-circle-check"></i> 42 de 45 aprobados</span>
+                            <span><i class="fas fa-hourglass-half"></i> Faltan 2 cursos + práctica</span>
+                        </div>
                     </div>
-                </div>
-                <div class="about-stats">
-                    <div class="stat-item">
-                        <span class="stat-number">6+</span>
-                        <span class="stat-label">Proyectos Completados en GitHub</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">18</span>
-                        <span class="stat-label">Certificaciones</span>
-                    </div>
-                </div>
+                </article>
+
+                <article class="bento__item card reveal">
+                    <h3><i class="fas fa-bolt"></i> Aprendiendo ahora</h3>
+                    <ul class="chip-list">
+                        <li>Agentes de IA</li>
+                        <li>Arquitectura modular</li>
+                        <li>Cloud (Azure · AWS)</li>
+                        <li>Testing E2E</li>
+                    </ul>
+                </article>
+
+                <article class="bento__item card reveal">
+                    <h3><i class="fas fa-earth-americas"></i> Idiomas</h3>
+                    <ul class="lang-list">
+                        <li><span>Español</span><em>Nativo</em></li>
+                        <li><span>Inglés</span><em>A2 / B1</em></li>
+                    </ul>
+                </article>
             </div>
         </section>
 
-        <!-- Sección Educación mejorada -->
-        <section id="education" class="education glass-card">
-            <h2>Formación Académica</h2>
-            <div class="education-timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Tecnológico de Costa Rica</h3>
-                        <p class="degree-title">Ingeniería en Computación</p>
-                        <p class="degree-period"><span class="code-comment">// 2023 - Presente</span></p>
-                        <p class="degree-description">Cursando el 4to año con enfoque en desarrollo de software y
-                            sistemas inteligentes.</p>
+        <!-- ================= PROJECTS ================= -->
+        <section id="projects" class="section container">
+            <div class="section__head reveal">
+                <span class="section__tag">02 — Proyectos</span>
+                <h2 class="section__title">Cosas que he <span class="gradient-text">construido</span></h2>
+                <p class="section__sub">De lo más reciente a lo más antiguo: productos SaaS de este semestre, sistemas, ML y web.</p>
+            </div>
 
-                        <div class="progress-container premium-progress">
-                            <div class="progress-header">
-                                <span class="progress-label">Progreso académico</span>
-                                <div class="progress-badge">
-                                    <span id="progress-percentage">0%</span>
-                                    <span class="badge-text">completado</span>
+            <div class="filters reveal" role="tablist">
+                <button class="filter is-active" data-filter="all">Todos</button>
+                <button class="filter" data-filter="systems">Sistemas</button>
+                <button class="filter" data-filter="ml">Data &amp; ML</button>
+                <button class="filter" data-filter="web">Full Stack &amp; Web</button>
+            </div>
+
+            <div class="projects">
+                <!-- Featured: Veterinaria SaaS -->
+                <article class="project project--featured card reveal" data-category="web">
+                    <div class="project__art project__art--green">
+                        <div class="mock" aria-hidden="true">
+                            <div class="mock__bar"><span></span><span></span><span></span><em>vet-saas.app/agenda</em></div>
+                            <div class="mock__body">
+                                <div class="mock__side"><i></i><i></i><i></i><i></i></div>
+                                <div class="mock__main">
+                                    <div class="mock__row"><b style="--w:60%"></b><b class="ok" style="--w:22%"></b></div>
+                                    <div class="mock__row"><b style="--w:45%"></b><b class="warn" style="--w:28%"></b></div>
+                                    <div class="mock__row"><b style="--w:70%"></b><b class="ok" style="--w:18%"></b></div>
+                                    <div class="mock__row"><b style="--w:52%"></b><b style="--w:25%"></b></div>
                                 </div>
                             </div>
-                            <div class="progress-bar premium">
-                                <div class="progress-fill" id="progress-fill"></div>
-                            </div>
-                            <div class="progress-details">
-                                <span><i class="fas fa-check-circle"></i> 34 cursos aprobados</span>
-                                <span><i class="fas fa-clock"></i> 11 cursos restantes</span>
-                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Sección Proyectos con filtros -->
-        <section id="projects" class="projects glass-card">
-            <h2>Proyectos Destacados</h2>
-            <div class="project-filters">
-                <button class="filter-btn active" data-filter="all">Todos</button>
-                <button class="filter-btn" data-filter="web">Web</button>
-                <button class="filter-btn" data-filter="python">Python</button>
-                <button class="filter-btn" data-filter="compiler">Compiladores</button>
-            </div>
-
-            <div class="project-grid">
-                <article class="project-card" data-category="web">
-                    <div class="project-media">
-                        <div class="project-placeholder">
-                            <i class="fas fa-code"></i>
-                        </div>
-                        <div class="project-overlay">
-                            <span class="project-badge">Web</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Time is Money</h3>
-                        <p>Convierte tus gastos en tiempo de trabajo. Una aplicación web que transforma gastos
-                            monetarios en horas/minutos de trabajo basados en tu tarifa horaria.</p>
-                        <div class="project-tech">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/AnQuiro20/Time-is-Money-Prototipo" class="btn-project"
-                                target="_blank">
-                                <i class="fab fa-github"></i> Código
-                            </a>
-                            <a href="#" class="btn-project demo-link" target="_blank">
-                                <i class="fas fa-external-link-alt"></i> Demo
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="python">
-                    <div class="project-media">
-                        <div class="project-placeholder">
-                            <i class="fab fa-python"></i>
-                        </div>
-                        <div class="project-overlay">
-                            <span class="project-badge">Python</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Dashboard de compras online</h3>
-                        <p>Aplicación interactiva con Streamlit para analizar y visualizar hábitos de compra en
-                            plataformas de e-commerce.</p>
-                        <div class="project-tech">
-                            <span>Python</span>
-                            <span>Streamlit</span>
-                            <span>Pandas</span>
-                            <span>Plotly</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/AnQuiro20/Dashboard-de-compras-online" class="btn-project"
-                                target="_blank">
-                                <i class="fab fa-github"></i> Código
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="compiler">
-                    <div class="project-media">
-                        <div class="project-placeholder">
-                            <i class="fas fa-brain"></i>
-                        </div>
-                        <div class="project-overlay">
-                            <span class="project-badge">Compilador</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>MonkeyCompiler</h3>
-                        <p>Compilador/intérprete para el lenguaje Monkey con análisis léxico, sintáctico y semántico.
+                    <div class="project__body">
+                        <div class="project__meta"><span class="badge">Nuevo · 2S 2026</span><span>SaaS Full Stack</span></div>
+                        <h3>Sistema de Gestión Veterinaria</h3>
+                        <p>
+                            SaaS multi-rol para clínicas veterinarias: sitio público, panel de suscriptor,
+                            módulos de veterinario y secretaría (agenda, consultas, recetas en PDF, vacunas),
+                            portal del cliente y SuperAdmin. Desarrollado por historias de usuario con
+                            <strong>100+ pruebas E2E</strong>, tests unitarios y estándares definidos como
+                            <strong>skills para agentes de IA</strong>.
                         </p>
-                        <div class="project-tech">
-                            <span>C#</span>
-                            <span>ANTLR4</span>
-                            <span>Python</span>
-                            <span>.NET 8</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/AnQuiro20/MonkeyCompiler" class="btn-project" target="_blank">
-                                <i class="fab fa-github"></i> Código
-                            </a>
+                        <ul class="tags"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Tailwind 4</li><li>Redux Toolkit</li><li>Firebase</li><li>Vitest</li><li>Playwright</li></ul>
+                        <div class="project__links">
+                            <span class="link-btn link-btn--muted"><i class="fas fa-lock"></i> Repo privado · demo bajo solicitud</span>
                         </div>
                     </div>
                 </article>
 
-                <article class="project-card" data-category="web">
-                    <div class="project-media">
-                        <div class="project-placeholder">
-                            <i class="fas fa-tachometer-alt"></i>
-                        </div>
-                        <div class="project-overlay">
-                            <span class="project-badge">Full Stack</span>
-                        </div>
+                <!-- Featured: AulaGestión -->
+                <article class="project project--featured is-flipped card reveal" data-category="web">
+                    <div class="project__art project__art--violet">
+                        <pre class="project__code"><span>// CI · cada pull request</span>
+✔ format   ✔ lint   ✔ typecheck
+✔ tests    ✔ build
+✔ dependency-scan
+✔ secret-scan (gitleaks)
+<span>// AG-004 → listo para merge</span></pre>
                     </div>
-                    <div class="project-content">
-                        <h3>Registro Ganadero - FincaQR</h3>
-                        <p>Sistema completo para registro y gestión de ganado con base de datos.</p>
-                        <div class="project-tech">
-                            <span>HTML5</span>
-                            <span>CSS3</span>
-                            <span>JavaScript</span>
-                            <span>Firebase</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/AnQuiro20/FincaQR" class="btn-project" target="_blank">
-                                <i class="fab fa-github"></i> Código
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="python">
-                    <div class="project-media">
-                        <div class="project-placeholder">
-                            <i class="fas fa-microphone"></i>
-                        </div>
-                        <div class="project-overlay">
-                            <span class="project-badge">Python</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Sistema de Reuniones con Voz</h3>
-                        <p>Sistema para registrar minutas mediante reconocimiento de voz y generar reportes.</p>
-                        <div class="project-tech">
-                            <span>Python</span>
-                            <span>SpeechRecognition</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/AnQuiro20/Meeting-Recording-System-with-Voice-Recognition"
-                                class="btn-project" target="_blank">
-                                <i class="fab fa-github"></i> Código
-                            </a>
+                    <div class="project__body">
+                        <div class="project__meta"><span class="badge">Nuevo · 2S 2026</span><span>SaaS · Arquitectura</span></div>
+                        <h3>AulaGestión</h3>
+                        <p>
+                            SaaS para docentes en Costa Rica construido con <strong>arquitectura modular</strong>
+                            (identidad, académico, evaluación, reportes, facturación), decisiones documentadas en
+                            ADRs, migraciones versionadas en PostgreSQL y un pipeline de CI con
+                            <strong>escaneo de dependencias y detección de secretos</strong>. Incluye un contrato
+                            <code>AGENTS.md</code> y skills propias para desarrollo asistido por agentes.
+                        </p>
+                        <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Supabase</li><li>Docker</li><li>GitHub Actions</li><li>Agent Skills</li></ul>
+                        <div class="project__links">
+                            <a href="https://github.com/AnQuiro20/Sistema-Mep" target="_blank" rel="noopener" class="link-btn"><i class="fab fa-github"></i> Ver código</a>
                         </div>
                     </div>
                 </article>
 
-                <article class="project-card" data-category="web">
-                    <div class="project-media">
-                        <div class="project-placeholder">
-                            <i class="fas fa-user-circle"></i>
-                        </div>
-                        <div class="project-overlay">
-                            <span class="project-badge">Web</span>
-                        </div>
+                <!-- Featured: MonkeyCompiler -->
+                <article class="project project--featured card reveal" data-category="systems">
+                    <div class="project__art project__art--violet">
+                        <pre class="project__code">let fib = fn(n) {
+  if (n &lt; 2) { return n; }
+  fib(n - 1) + fib(n - 2);
+};
+<span>// → Lexer → Parser → AST → VM</span></pre>
                     </div>
-                    <div class="project-content">
-                        <h3>Portafolio Web</h3>
-                        <p>Diseño y desarrollo de sitio web personal responsive (este mismo portafolio).</p>
-                        <div class="project-tech">
-                            <span>HTML5</span>
-                            <span>CSS3</span>
-                            <span>JavaScript</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/AnQuiro20/Mi_portafolio" class="btn-project" target="_blank">
-                                <i class="fab fa-github"></i> Código
-                            </a>
+                    <div class="project__body">
+                        <div class="project__meta"><span class="badge">Destacado</span><span>Compiladores</span></div>
+                        <h3>MonkeyCompiler</h3>
+                        <p>
+                            Compilador completo para el lenguaje Monkey: análisis léxico, sintáctico y semántico,
+                            construcción de AST y una <strong>máquina virtual propia</strong>. Diseñado con
+                            arquitectura modular para extender el lenguaje fácilmente.
+                        </p>
+                        <ul class="tags"><li>C#</li><li>.NET 8</li><li>ANTLR4</li><li>Python</li></ul>
+                        <div class="project__links">
+                            <a href="https://github.com/AnQuiro20/MonkeyCompiler" target="_blank" rel="noopener" class="link-btn"><i class="fab fa-github"></i> Ver código</a>
                         </div>
                     </div>
                 </article>
-                <article class="project-card" data-category="python">
-                    <div class="project-media">
-                        <div class="project-placeholder">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                        <div class="project-overlay">
-                            <span class="project-badge">Python</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Students Performance – ML Dashboard</h3>
-                        <p>Dashboard End-to-End de Machine Learning para predecir el rendimiento en matemáticas utilizando pipelines
-                        estructurados, validación cruzada e interpretabilidad con SHAP.</p>
-                        <div class="project-tech">
-                            <span>Python</span>
-                            <span>Scikit-learn</span>
-                            <span>Streamlit</span>
-                            <span>SHAP</span>
-                            <span>Plotly</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/AnQuiro20/students-performance-ml-dashboard" class="btn-project"
-                                target="_blank">
-                                <i class="fab fa-github"></i> Código
-                            </a>
+
+                <!-- Featured: ML Dashboard -->
+                <article class="project project--featured is-flipped card reveal" data-category="ml">
+                    <div class="project__art project__art--cyan">
+                        <div class="mini-chart" aria-hidden="true">
+                            <span style="--h:40%"></span><span style="--h:65%"></span><span style="--h:52%"></span>
+                            <span style="--h:80%"></span><span style="--h:70%"></span><span style="--h:92%"></span>
+                            <span style="--h:60%"></span><span style="--h:85%"></span>
                         </div>
                     </div>
+                    <div class="project__body">
+                        <div class="project__meta"><span class="badge">Destacado</span><span>Machine Learning</span></div>
+                        <h3>Students Performance — ML Dashboard</h3>
+                        <p>
+                            Proyecto end-to-end que predice el rendimiento en matemáticas: pipeline de
+                            preprocesamiento, validación cruzada e <strong>interpretabilidad con SHAP</strong>,
+                            todo presentado en un dashboard interactivo.
+                        </p>
+                        <ul class="tags"><li>Python</li><li>Scikit-learn</li><li>SHAP</li><li>Streamlit</li><li>Plotly</li></ul>
+                        <div class="project__links">
+                            <a href="https://github.com/AnQuiro20/students-performance-ml-dashboard" target="_blank" rel="noopener" class="link-btn"><i class="fab fa-github"></i> Ver código</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project card reveal" data-category="systems">
+                    <div class="project__icon"><i class="fas fa-microchip"></i></div>
+                    <div class="project__meta"><span>IoT · Embebidos</span></div>
+                    <h3>Embedded Systems Projects</h3>
+                    <p>Radar de distancia, estación meteorológica web con ESP32, alarma por sonido y experimentos con nRF5340.</p>
+                    <ul class="tags"><li>C/C++</li><li>Arduino</li><li>ESP32</li><li>nRF5340</li></ul>
+                    <a href="https://github.com/AnQuiro20/embedded-projects" target="_blank" rel="noopener" class="project__arrow" aria-label="Ver código de Embedded Systems Projects"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                </article>
+
+                <article class="project card reveal" data-category="web">
+                    <div class="project__icon"><i class="fas fa-cow"></i></div>
+                    <div class="project__meta"><span>Full Stack</span></div>
+                    <h3>FincaQR — Registro Ganadero</h3>
+                    <p>Sistema web para registrar y gestionar ganado con base de datos en la nube y frontend modular.</p>
+                    <ul class="tags"><li>JavaScript</li><li>Firebase</li><li>HTML5</li><li>CSS3</li></ul>
+                    <a href="https://github.com/AnQuiro20/FincaQR" target="_blank" rel="noopener" class="project__arrow" aria-label="Ver código de FincaQR"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                </article>
+
+                <article class="project card reveal" data-category="web">
+                    <div class="project__icon"><i class="fas fa-heart-pulse"></i></div>
+                    <div class="project__meta"><span>Web App</span></div>
+                    <h3>FitTrack Diario</h3>
+                    <p>App para seguir progreso físico y actividad diaria con estadísticas y sincronización en tiempo real con Firestore.</p>
+                    <ul class="tags"><li>JavaScript</li><li>Firebase</li><li>Firestore</li></ul>
+                    <a href="https://github.com/AnQuiro20/FitTrack" target="_blank" rel="noopener" class="project__arrow" aria-label="Ver código de FitTrack"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                </article>
+
+                <article class="project card reveal" data-category="ml">
+                    <div class="project__icon"><i class="fas fa-chart-pie"></i></div>
+                    <div class="project__meta"><span>Data</span></div>
+                    <h3>Dashboard de compras online</h3>
+                    <p>App interactiva para analizar y visualizar hábitos de compra en plataformas de e-commerce.</p>
+                    <ul class="tags"><li>Python</li><li>Streamlit</li><li>Pandas</li><li>Plotly</li></ul>
+                    <a href="https://github.com/AnQuiro20/Dashboard-de-compras-online" target="_blank" rel="noopener" class="project__arrow" aria-label="Ver código del Dashboard de compras"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                </article>
+
+                <article class="project card reveal" data-category="ml">
+                    <div class="project__icon"><i class="fas fa-microphone-lines"></i></div>
+                    <div class="project__meta"><span>Python</span></div>
+                    <h3>Minutas con reconocimiento de voz</h3>
+                    <p>Sistema que registra reuniones mediante reconocimiento de voz y genera reportes automáticamente.</p>
+                    <ul class="tags"><li>Python</li><li>SpeechRecognition</li></ul>
+                    <a href="https://github.com/AnQuiro20/Meeting-Recording-System-with-Voice-Recognition" target="_blank" rel="noopener" class="project__arrow" aria-label="Ver código del sistema de minutas"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                </article>
+
+                <article class="project card reveal" data-category="web">
+                    <div class="project__icon"><i class="fas fa-hourglass-half"></i></div>
+                    <div class="project__meta"><span>Web App</span></div>
+                    <h3>Time is Money</h3>
+                    <p>Convierte tus gastos en horas de trabajo según tu tarifa. Usa Canvas API y LocalStorage.</p>
+                    <ul class="tags"><li>JavaScript</li><li>Canvas API</li><li>LocalStorage</li></ul>
+                    <a href="https://github.com/AnQuiro20/Time-is-Money-Prototipo" target="_blank" rel="noopener" class="project__arrow" aria-label="Ver código de Time is Money"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                </article>
+            </div>
+
+            <div class="center reveal">
+                <a href="https://github.com/AnQuiro20?tab=repositories" target="_blank" rel="noopener" class="btn btn--ghost">
+                    <i class="fab fa-github"></i> Ver todo en GitHub
+                </a>
+            </div>
+        </section>
+
+        <!-- ================= AI WORKFLOW ================= -->
+        <section id="ai" class="section container">
+            <div class="section__head reveal">
+                <span class="section__tag">03 — Cómo trabajo</span>
+                <h2 class="section__title">Ingeniería asistida por <span class="gradient-text">agentes de IA</span></h2>
+                <p class="section__sub">No uso la IA para "copiar y pegar": defino las reglas con las que los agentes trabajan en mis repositorios, y todo pasa por revisión y CI.</p>
+            </div>
+            <div class="workflow">
+                <article class="step card reveal">
+                    <span class="step__num">01</span>
+                    <h3><i class="fas fa-file-signature"></i> Contrato del repo</h3>
+                    <p><code>AGENTS.md</code> como fuente única de verdad: contexto, precedencia de documentos y flujo de una historia a la vez.</p>
+                </article>
+                <article class="step card reveal">
+                    <span class="step__num">02</span>
+                    <h3><i class="fas fa-puzzle-piece"></i> Skills propias</h3>
+                    <p>Estándares en <code>SKILL.md</code>: arquitectura, testing, seguridad multi-tenant, i18n, diseño de UI y Redux.</p>
+                </article>
+                <article class="step card reveal">
+                    <span class="step__num">03</span>
+                    <h3><i class="fas fa-code-branch"></i> Historias y PRs</h3>
+                    <p>Una rama por historia de usuario, commits convencionales con su ID, CHANGELOG y CODEOWNERS.</p>
+                </article>
+                <article class="step card reveal">
+                    <span class="step__num">04</span>
+                    <h3><i class="fas fa-shield-halved"></i> Quality gates</h3>
+                    <p>GitHub Actions bloquea el merge si falla lint, typecheck, tests, build, auditoría de dependencias o detección de secretos.</p>
                 </article>
             </div>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- SECCIÓN CERTIFICACIONES -->
-        <!-- ===================================================== -->
-        <section id="certifications" class="certifications glass-card">
-            <h2>Certificaciones</h2>
-        
-            <!-- ===================== -->
-            <!-- 🥇 IA & CLOUD (MÁXIMA IMPORTANCIA) -->
-            <!-- ===================== -->
-            <h3 class="cert-section-title">💎 Certificaciones Profesionales en IA y Cloud</h3>
-            <div class="cert-grid">
-        
-                <!-- #1 CERTIFICACIÓN PRINCIPAL - MICROSOFT AZURE AI ESSENTIALS -->
-                <article class="cert-card featured-cert">
-                    <div class="cert-icon"><i class="fab fa-microsoft"></i></div>
-                    <div class="cert-content">
-                        <h3>Certificado profesional Microsoft Azure AI Essentials</h3>
-                        <p class="cert-org">Microsoft · LinkedIn</p>
-                        <p class="cert-date">Febrero 2026</p>
-                        <a href="Certificaciones/AzureAIEssentials.jpg" target="_blank" rel="noopener noreferrer"
-                            class="cert-link">Ver certificado</a>
-                    </div>
-                </article>
-        
-                <!-- #2 CLOUD - AWS -->
-                <article class="cert-card featured-cert">
-                    <div class="cert-icon"><i class="fab fa-aws"></i></div>
-                    <div class="cert-content">
-                        <h3>Amazon Web Services para profesionales IT</h3>
-                        <p class="cert-org">LinkedIn Learning</p>
-                        <p class="cert-date">Febrero 2026</p>
-                        <a href="Certificaciones/AWS.jpg" target="_blank" rel="noopener noreferrer" class="cert-link">Ver
-                            certificado</a>
-                    </div>
-                </article>
-        
-                <!-- #3 IA APLICADA - AZURE MACHINE LEARNING -->
-                <article class="cert-card featured-cert">
-                    <div class="cert-icon"><i class="fab fa-microsoft"></i></div>
-                    <div class="cert-content">
-                        <h3>Azure: Machine Learning e IA esencial</h3>
-                        <p class="cert-org">LinkedIn Learning</p>
-                        <p class="cert-date">Febrero 2026</p>
-                        <a href="Certificaciones/Azure.jpg" target="_blank" rel="noopener noreferrer" class="cert-link">Ver
-                            certificado</a>
-                    </div>
-                </article>
-        
-                <!-- #4 DEEP LEARNING ESPECIALIZADO -->
-                <article class="cert-card featured-cert">
-                    <div class="cert-icon"><i class="fas fa-brain"></i></div>
-                    <div class="cert-content">
-                        <h3>Procesamiento de Imágenes Médicas con Deep Learning</h3>
-                        <p class="cert-org">K-LAB</p>
-                        <p class="cert-date">Junio – Julio 2025</p>
-                        <a href="Certificaciones/Procesamiento de Imágenes Médicas con Deep Learning.jpg" target="_blank"
-                            rel="noopener noreferrer" class="cert-link">Ver certificado</a>
-                    </div>
-                </article>
-        
-                <!-- #5 DATA SCIENCE AVANZADO -->
-                <article class="cert-card featured-cert">
-                    <div class="cert-icon"><i class="fab fa-python"></i></div>
-                    <div class="cert-content">
-                        <h3>Python para Data Scientist avanzado</h3>
-                        <p class="cert-org">LinkedIn Learning</p>
-                        <p class="cert-date">Febrero 2026</p>
-                        <a href="Certificaciones/PythonData.jpg" target="_blank" rel="noopener noreferrer" class="cert-link">Ver
-                            certificado</a>
-                    </div>
-                </article>
-        
-                <!-- #6 FUNDAMENTOS PROFESIONALES DE ANÁLISIS DE DATOS -->
-                <article class="cert-card featured-cert">
-                    <div class="cert-icon"><i class="fas fa-chart-line"></i></div>
-                    <div class="cert-content">
-                        <h3>Fundamentos profesionales del análisis de datos</h3>
-                        <p class="cert-org">Microsoft & LinkedIn</p>
-                        <p class="cert-date">Febrero 2026</p>
-                        <a href="Certificaciones/AnalisisDatos.jpg" target="_blank" rel="noopener noreferrer"
-                            class="cert-link">Ver certificado</a>
-                    </div>
-                </article>
-        
+        <!-- ================= GITHUB ================= -->
+        <section id="github" class="section container">
+            <div class="section__head reveal">
+                <span class="section__tag">04 — GitHub</span>
+                <h2 class="section__title">Mi código, <span class="gradient-text">en vivo</span></h2>
+                <p class="section__sub">Actividad y repositorios más recientes, cargados directamente desde GitHub.</p>
             </div>
 
-            <!-- ===================== -->
-            <!-- 🥈 ESPECIALIZACIÓN TÉCNICA -->
-            <!-- ===================== -->
-            <h3 class="cert-section-title">Especialización Técnica</h3>
-            <div class="cert-grid">
-        
-                <!-- #7 IA GENERATIVA -->
-                <article class="cert-card">
-                    <div class="cert-icon"><i class="fas fa-robot"></i></div>
-                    <div class="cert-content">
-                        <h3>Productividad con IA Generativa</h3>
-                        <p class="cert-org">Microsoft · LinkedIn</p>
-                        <p class="cert-date">Junio 2025</p>
-                        <a href="Certificaciones/CredMicrosoft.jpg" target="_blank" rel="noopener noreferrer"
-                            class="cert-link">Ver certificado</a>
+            <div class="gh card reveal">
+                <div class="gh__head">
+                    <img src="foto2.jpeg" alt="" class="gh__avatar" width="56" height="56">
+                    <div>
+                        <strong>Andrés Quirós</strong>
+                        <a href="https://github.com/AnQuiro20" target="_blank" rel="noopener">@AnQuiro20</a>
                     </div>
-                </article>
-        
-                <!-- #8 CIBERSEGURIDAD -->
-                <article class="cert-card">
-                    <div class="cert-icon"><i class="fas fa-shield-alt"></i></div>
-                    <div class="cert-content">
-                        <h3>Ciberseguridad práctica para profesionales IT</h3>
-                        <p class="cert-org">LinkedIn Learning</p>
-                        <p class="cert-date">Febrero 2026</p>
-                        <a href="Certificaciones/Ciberseguridad.jpg" target="_blank" rel="noopener noreferrer"
-                            class="cert-link">Ver certificado</a>
+                    <div class="gh__stats" id="gh-stats">
+                        <span><b data-gh="public_repos">—</b> repos</span>
+                        <span><b data-gh="followers">—</b> seguidores</span>
                     </div>
-                </article>
-        
-                <!-- #9 SERVICIOS WEB -->
-                <article class="cert-card">
-                    <div class="cert-icon"><i class="fas fa-cloud"></i></div>
-                    <div class="cert-content">
-                        <h3>Fundamentos de Servicios Web</h3>
-                        <p class="cert-org">K-LAB</p>
-                        <p class="cert-date">Mayo – Junio 2025</p>
-                        <a href="Certificaciones/Fundamentos de Servicios WEB.jpg" target="_blank" rel="noopener noreferrer"
-                            class="cert-link">Ver certificado</a>
-                    </div>
-                </article>
-        
-                <!-- #10 IoT SECURITY -->
-                <article class="cert-card">
-                    <div class="cert-icon"><i class="fas fa-microchip"></i></div>
-                    <div class="cert-content">
-                        <h3>IoT Product Security</h3>
-                        <p class="cert-org">LinkedIn Learning</p>
-                        <p class="cert-date">Febrero 2026</p>
-                        <a href="Certificaciones/IoT.jpg" target="_blank" rel="noopener noreferrer" class="cert-link">Ver
-                            certificado</a>
-                    </div>
-                </article>
-        
-                <!-- #11 SECURING IoT -->
-                <article class="cert-card">
-                    <div class="cert-icon"><i class="fas fa-lock"></i></div>
-                    <div class="cert-content">
-                        <h3>Securing the IoT: Security Risks</h3>
-                        <p class="cert-org">LinkedIn Learning</p>
-                        <p class="cert-date">Febrero 2026</p>
-                        <a href="Certificaciones/SecuringIoT.jpg" target="_blank" rel="noopener noreferrer"
-                            class="cert-link">Ver certificado</a>
-                    </div>
-                </article>
-        
-                <!-- #12 WORDPRESS REST -->
-                <article class="cert-card">
-                    <div class="cert-icon"><i class="fab fa-wordpress"></i></div>
-                    <div class="cert-content">
-                        <h3>WordPress: REST API</h3>
-                        <p class="cert-org">LinkedIn Learning</p>
-                        <p class="cert-date">Febrero 2026</p>
-                        <a href="Certificaciones/WordPressREST.jpg" target="_blank" rel="noopener noreferrer"
-                            class="cert-link">Ver certificado</a>
-                    </div>
-                </article>
-        
-                <!-- #13 PYTHON AVANZADO -->
-                <article class="cert-card">
-                    <div class="cert-icon"><i class="fab fa-python"></i></div>
-                    <div class="cert-content">
-                        <h3>Python avanzado</h3>
-                        <p class="cert-org">LinkedIn Learning</p>
-                        <p class="cert-date">Febrero 2026</p>
-                        <a href="Certificaciones/PythonAvanzado.jpg" target="_blank" rel="noopener noreferrer"
-                            class="cert-link">Ver certificado</a>
-                    </div>
-                </article>
-        
-                <!-- #14 PYTHON AVANZADO 2 -->
-                <article class="cert-card">
-                    <div class="cert-icon"><i class="fab fa-python"></i></div>
-                    <div class="cert-content">
-                        <h3>Python avanzado 2</h3>
-                        <p class="cert-org">LinkedIn Learning</p>
-                        <p class="cert-date">Febrero 2026</p>
-                        <a href="Certificaciones/PythonAvanzado2.jpg" target="_blank" rel="noopener noreferrer"
-                            class="cert-link">Ver certificado</a>
-                    </div>
-                </article>
-        
+                    <a href="https://github.com/AnQuiro20" target="_blank" rel="noopener" class="btn btn--primary gh__follow"><i class="fab fa-github"></i> Seguir</a>
+                </div>
+                <div class="gh__chart">
+                    <img src="https://ghchart.rshah.org/8b5cf6/AnQuiro20" alt="Gráfico de contribuciones de AnQuiro20 en GitHub" loading="lazy" onerror="this.closest('.gh__chart').remove()">
+                </div>
             </div>
-        
-        
-            <!-- ===================== -->
-            <!-- 🥉 COMPLEMENTARIA -->
-            <!-- ===================== -->
-            <h3 class="cert-section-title">Formación Complementaria y Participación</h3>
-            <div class="cert-grid">
-        
-                <!-- #15 GITHUB -->
-                <article class="cert-card">
-                    <div class="cert-icon"><i class="fab fa-github"></i></div>
-                    <div class="cert-content">
-                        <h3>GitHub Completo</h3>
-                        <p class="cert-org">Cursa</p>
-                        <p class="cert-date">Junio 2025</p>
-                        <a href="Certificaciones/git.png" target="_blank" rel="noopener noreferrer" class="cert-link">Ver
-                            certificado</a>
-                    </div>
+
+            <div class="repos" id="repos" aria-live="polite"></div>
+        </section>
+
+        <!-- ================= SKILLS ================= -->
+        <section id="skills" class="section container">
+            <div class="section__head reveal">
+                <span class="section__tag">05 — Stack</span>
+                <h2 class="section__title">Herramientas con las que <span class="gradient-text">trabajo</span></h2>
+            </div>
+
+            <div class="skills">
+                <article class="skill card reveal">
+                    <div class="skill__icon"><i class="fas fa-layer-group"></i></div>
+                    <h3>Frontend &amp; Full Stack</h3>
+                    <ul class="tags tags--lg"><li>Next.js (App Router)</li><li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>Redux Toolkit</li></ul>
                 </article>
-        
-                <!-- #16 COMPDES -->
-                <article class="cert-card">
-                    <div class="cert-icon"><i class="fas fa-laptop-code"></i></div>
-                    <div class="cert-content">
-                        <h3>Participación en COMPDES 2025</h3>
-                        <p class="cert-org">COMPDES</p>
-                        <p class="cert-date">Julio 2025</p>
-                        <a href="Certificaciones/COMPDES.jpg" target="_blank" rel="noopener noreferrer" class="cert-link">Ver
-                            certificado</a>
-                    </div>
+                <article class="skill card reveal">
+                    <div class="skill__icon"><i class="fas fa-server"></i></div>
+                    <h3>Backend &amp; Datos</h3>
+                    <ul class="tags tags--lg"><li>REST APIs</li><li>PostgreSQL</li><li>Supabase</li><li>Firebase</li><li>Firestore Rules</li><li>.NET 8</li></ul>
                 </article>
-        
-                <!-- #17 VOLUNTARIADO FISU -->
-                <article class="cert-card">
-                    <div class="cert-icon"><i class="fas fa-award"></i></div>
-                    <div class="cert-content">
-                        <h3>Voluntariado – Campeonato Mundial Universitario de Ciclismo</h3>
-                        <p class="cert-org">FISU · Federación Deportiva Universitaria</p>
-                        <p class="cert-date">Junio 2024</p>
-                        <a href="Certificaciones/fisu.jpg" target="_blank" rel="noopener noreferrer" class="cert-link">Ver
-                            certificado</a>
-                    </div>
+                <article class="skill card reveal">
+                    <div class="skill__icon"><i class="fas fa-robot"></i></div>
+                    <h3>IA &amp; Agentes</h3>
+                    <ul class="tags tags--lg"><li>Claude Code</li><li>Agent Skills</li><li>AGENTS.md</li><li>GitHub Copilot</li><li>Prompt engineering</li></ul>
                 </article>
-        
-                <!-- #18 HABILIDADES BLANDAS -->
-                <article class="cert-card">
-                    <div class="cert-icon"><i class="fas fa-users"></i></div>
-                    <div class="cert-content">
-                        <h3>Habilidades Blandas y Liderazgo</h3>
-                        <p class="cert-org">Transformación Costa Rica · Maxwell Leadership</p>
-                        <p class="cert-date">Octubre 2023</p>
-                        <a href="Certificaciones/HB.jpg" target="_blank" rel="noopener noreferrer" class="cert-link">Ver
-                            certificado</a>
-                    </div>
+                <article class="skill card reveal">
+                    <div class="skill__icon"><i class="fas fa-vial-circle-check"></i></div>
+                    <h3>Testing &amp; DevOps</h3>
+                    <ul class="tags tags--lg"><li>Vitest</li><li>Playwright</li><li>GitHub Actions</li><li>Docker</li><li>ESLint · Prettier</li><li>Git Flow</li></ul>
+                </article>
+                <article class="skill card reveal">
+                    <div class="skill__icon"><i class="fas fa-brain"></i></div>
+                    <h3>Data &amp; ML</h3>
+                    <ul class="tags tags--lg"><li>Python</li><li>Scikit-learn</li><li>TensorFlow</li><li>Pandas</li><li>SHAP</li><li>Streamlit</li></ul>
+                </article>
+                <article class="skill card reveal">
+                    <div class="skill__icon"><i class="fas fa-microchip"></i></div>
+                    <h3>Lenguajes &amp; Sistemas</h3>
+                    <ul class="tags tags--lg"><li>Java</li><li>C#</li><li>C++</li><li>ANTLR4</li><li>Arduino · ESP32</li></ul>
                 </article>
             </div>
         </section>
 
+        <!-- ================= CERTIFICATIONS ================= -->
+        <section id="certifications" class="section container">
+            <div class="section__head reveal">
+                <span class="section__tag">06 — Certificaciones</span>
+                <h2 class="section__title">Aprendizaje <span class="gradient-text">continuo</span></h2>
+                <p class="section__sub">Toca cualquier certificado para verlo.</p>
+            </div>
 
+            <div class="certs certs--featured">
+                <button class="cert cert--featured card reveal" data-img="Certificaciones/AzureAIEssentials.jpg">
+                    <i class="fab fa-microsoft cert__icon"></i>
+                    <span class="cert__title">Microsoft Azure AI Essentials</span>
+                    <span class="cert__org">Microsoft · LinkedIn · Feb 2026</span>
+                </button>
+                <button class="cert cert--featured card reveal" data-img="Certificaciones/AWS.jpg">
+                    <i class="fab fa-aws cert__icon"></i>
+                    <span class="cert__title">AWS para profesionales IT</span>
+                    <span class="cert__org">LinkedIn Learning · Feb 2026</span>
+                </button>
+                <button class="cert cert--featured card reveal" data-img="Certificaciones/Azure.jpg">
+                    <i class="fas fa-cloud cert__icon"></i>
+                    <span class="cert__title">Azure: Machine Learning e IA esencial</span>
+                    <span class="cert__org">LinkedIn Learning · Feb 2026</span>
+                </button>
+                <button class="cert cert--featured card reveal" data-img="Certificaciones/Procesamiento de Imágenes Médicas con Deep Learning.jpg">
+                    <i class="fas fa-brain cert__icon"></i>
+                    <span class="cert__title">Imágenes Médicas con Deep Learning</span>
+                    <span class="cert__org">K-LAB · Jun – Jul 2025</span>
+                </button>
+                <button class="cert cert--featured card reveal" data-img="Certificaciones/PythonData.jpg">
+                    <i class="fab fa-python cert__icon"></i>
+                    <span class="cert__title">Python para Data Scientist avanzado</span>
+                    <span class="cert__org">LinkedIn Learning · Feb 2026</span>
+                </button>
+                <button class="cert cert--featured card reveal" data-img="Certificaciones/AnalisisDatos.jpg">
+                    <i class="fas fa-chart-line cert__icon"></i>
+                    <span class="cert__title">Fundamentos profesionales del análisis de datos</span>
+                    <span class="cert__org">Microsoft · LinkedIn · Feb 2026</span>
+                </button>
+            </div>
 
-        <!-- Sección Habilidades -->
-        <section id="skills" class="skills glass-card">
-            <h2>Tecnologías</h2>
-        
-            <div class="tech-grid">
-                <!-- Python -->
-                <div class="tech-card">
-                    <div class="tech-icon">
-                        <i class="fab fa-python"></i>
-                    </div>
-                    <h4>Python</h4>
-                    <div class="tech-badges">
-                        <span class="badge">Flask</span>
-                        <span class="badge">Pandas</span>
-                        <span class="badge">Streamlit</span>
-                    </div>
-                </div>
-        
-                <!-- Machine Learning -->
-                <div class="tech-card">
-                    <div class="tech-icon">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <h4>Machine Learning</h4>
-                    <div class="tech-badges">
-                        <span class="badge">Scikit-learn</span>
-                        <span class="badge">Model Evaluation</span>
-                        <span class="badge">Cross Validation</span>
-                        <span class="badge">SHAP</span>
-                        <span class="badge">Feature Engineering</span>
-                    </div>
-                </div>
+            <div class="certs certs--more" id="certs-more" hidden>
+                <button class="cert card" data-img="Certificaciones/CredMicrosoft.jpg"><i class="fas fa-robot cert__icon"></i><span class="cert__title">Productividad con IA Generativa</span><span class="cert__org">Microsoft · Jun 2025</span></button>
+                <button class="cert card" data-img="Certificaciones/Ciberseguridad.jpg"><i class="fas fa-shield-halved cert__icon"></i><span class="cert__title">Ciberseguridad práctica para IT</span><span class="cert__org">LinkedIn Learning · Feb 2026</span></button>
+                <button class="cert card" data-img="Certificaciones/Fundamentos de Servicios WEB.jpg"><i class="fas fa-network-wired cert__icon"></i><span class="cert__title">Fundamentos de Servicios Web</span><span class="cert__org">K-LAB · May – Jun 2025</span></button>
+                <button class="cert card" data-img="Certificaciones/IoT.jpg"><i class="fas fa-microchip cert__icon"></i><span class="cert__title">IoT Product Security</span><span class="cert__org">LinkedIn Learning · Feb 2026</span></button>
+                <button class="cert card" data-img="Certificaciones/SecuringIoT.jpg"><i class="fas fa-lock cert__icon"></i><span class="cert__title">Securing the IoT: Security Risks</span><span class="cert__org">LinkedIn Learning · Feb 2026</span></button>
+                <button class="cert card" data-img="Certificaciones/WordPressREST.jpg"><i class="fab fa-wordpress cert__icon"></i><span class="cert__title">WordPress: REST API</span><span class="cert__org">LinkedIn Learning · Feb 2026</span></button>
+                <button class="cert card" data-img="Certificaciones/PythonAvanzado.jpg"><i class="fab fa-python cert__icon"></i><span class="cert__title">Python avanzado</span><span class="cert__org">LinkedIn Learning · Feb 2026</span></button>
+                <button class="cert card" data-img="Certificaciones/PythonAvanzado2.jpg"><i class="fab fa-python cert__icon"></i><span class="cert__title">Python avanzado 2</span><span class="cert__org">LinkedIn Learning · Feb 2026</span></button>
+                <button class="cert card" data-img="Certificaciones/Git.png"><i class="fab fa-github cert__icon"></i><span class="cert__title">GitHub Completo</span><span class="cert__org">Cursa · Jun 2025</span></button>
+                <button class="cert card" data-img="Certificaciones/COMPDES.jpg"><i class="fas fa-laptop-code cert__icon"></i><span class="cert__title">Participación en COMPDES 2025</span><span class="cert__org">COMPDES · Jul 2025</span></button>
+                <button class="cert card" data-img="Certificaciones/FISU.jpg"><i class="fas fa-person-biking cert__icon"></i><span class="cert__title">Voluntario Internacional — Mundial Universitario de Ciclismo</span><span class="cert__org">FISU · Jun 2024</span></button>
+                <button class="cert card" data-img="Certificaciones/HB.jpg"><i class="fas fa-users cert__icon"></i><span class="cert__title">Habilidades Blandas y Liderazgo</span><span class="cert__org">Maxwell Leadership · Oct 2023</span></button>
+            </div>
 
-                <!-- JavaScript -->
-                <div class="tech-card">
-                    <div class="tech-icon">
-                        <i class="fab fa-js"></i>
-                    </div>
-                    <h4>JavaScript</h4>
-                    <div class="tech-badges">
-                        <span class="badge">ES6</span>
-                        <span class="badge">DOM</span>
-                        <span class="badge">Fetch</span>
-                    </div>
-                </div>
-        
-                <!-- Java -->
-                <div class="tech-card">
-                    <div class="tech-icon">
-                        <i class="fab fa-java"></i>
-                    </div>
-                    <h4>Java</h4>
-                    <div class="tech-badges">
-                        <span class="badge">POO</span>
-                        <span class="badge">Swing</span>
-                    </div>
-                </div>
-        
-                <!-- C# -->
-                <div class="tech-card">
-                    <div class="tech-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h4>C#</h4>
-                    <div class="tech-badges">
-                        <span class="badge">.NET</span>
-                        <span class="badge">LINQ</span>
-                    </div>
-                </div>
-        
-                <!-- HTML5 -->
-                <div class="tech-card">
-                    <div class="tech-icon">
-                        <i class="fab fa-html5"></i>
-                    </div>
-                    <h4>HTML5</h4>
-                    <div class="tech-badges">
-                        <span class="badge">Semántico</span>
-                        <span class="badge">Accesibilidad</span>
-                    </div>
-                </div>
-        
-                <!-- CSS3 -->
-                <div class="tech-card">
-                    <div class="tech-icon">
-                        <i class="fab fa-css3-alt"></i>
-                    </div>
-                    <h4>CSS3</h4>
-                    <div class="tech-badges">
-                        <span class="badge">Flexbox</span>
-                        <span class="badge">Grid</span>
-                        <span class="badge">Animaciones</span>
-                    </div>
-                </div>
-        
-                <!-- Git -->
-                <div class="tech-card">
-                    <div class="tech-icon">
-                        <i class="fab fa-git-alt"></i>
-                    </div>
-                    <h4>Git</h4>
-                    <div class="tech-badges">
-                        <span class="badge">Branching</span>
-                        <span class="badge">Merge</span>
-                        <span class="badge">GitHub</span>
-                        <span class="badge">GitHub Pages</span>
-        
-                    </div>
-                </div>
-        
-                <!-- Firebase -->
-                <div class="tech-card">
-                    <div class="tech-icon">
-                        <i class="fas fa-fire"></i>
-                    </div>
-                    <h4>Firebase</h4>
-                    <div class="tech-badges">
-                        <span class="badge">Auth</span>
-                        <span class="badge">Firestore</span>
-                    </div>
-                </div>
-        
-                <!-- Supabase -->
-                <div class="tech-card">
-                    <div class="tech-icon">
-                        <i class="fas fa-database"></i>
-                    </div>
-                    <h4>Supabase</h4>
-                    <div class="tech-badges">
-                        <span class="badge">PostgreSQL</span>
-                        <span class="badge">Auth</span>
-                    </div>
-                </div>
+            <div class="center">
+                <button class="btn btn--ghost" id="certs-toggle" aria-expanded="false" aria-controls="certs-more">
+                    <i class="fas fa-plus"></i> <span>Ver las 12 restantes</span>
+                </button>
             </div>
         </section>
 
-        <!-- Sección de Contacto -->
-        <section id="contact" class="contact glass-card">
-            <h2>Contacto</h2>
-            <div class="contact-container">
-                <div class="contact-info">
-                    <p>¿Interesado en colaborar o tienes alguna pregunta? ¡Estoy a un mensaje de distancia!</p>
-        
-                    <div class="contact-details">
-                        <div class="contact-item">
+        <!-- ================= CONTACT ================= -->
+        <section id="contact" class="section container">
+            <div class="contact card reveal">
+                <div class="contact__intro">
+                    <span class="section__tag">07 — Contacto</span>
+                    <h2 class="contact__title">¿Tienes una práctica o proyecto?<br><span class="gradient-text">Hablemos.</span></h2>
+                    <p class="muted">Respondo rápido. Escríbeme por el formulario o directamente por correo o LinkedIn.</p>
+
+                    <div class="contact__links">
+                        <button class="contact__link" id="copy-email" data-email="quirosandres230@gmail.com">
                             <i class="fas fa-envelope"></i>
-                            <div>
-                                <h4>Email</h4>
-                                <a href="mailto:quirosandres230@gmail.com">quirosandres230@gmail.com</a>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <h4>Ubicación</h4>
-                                <p>San Carlos, Costa Rica</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-globe"></i>
-                            <div>
-                                <h4>Disponibilidad</h4>
-                                <p>Freelance · Tiempo parcial · Prácticas</p>
-                            </div>
-                        </div>
+                            <span><small>Email</small>quirosandres230@gmail.com</span>
+                            <i class="fas fa-copy contact__copy" aria-hidden="true"></i>
+                        </button>
+                        <a class="contact__link" href="https://www.linkedin.com/in/andres-quir%C3%B3s-b769a0366" target="_blank" rel="noopener">
+                            <i class="fab fa-linkedin-in"></i>
+                            <span><small>LinkedIn</small>Andrés Quirós</span>
+                            <i class="fas fa-arrow-up-right-from-square contact__copy" aria-hidden="true"></i>
+                        </a>
+                        <a class="contact__link" href="https://github.com/AnQuiro20" target="_blank" rel="noopener">
+                            <i class="fab fa-github"></i>
+                            <span><small>GitHub</small>@AnQuiro20</span>
+                            <i class="fas fa-arrow-up-right-from-square contact__copy" aria-hidden="true"></i>
+                        </a>
                     </div>
                 </div>
-        
-                <form class="contact-form" id="contact-form">
-                    <div class="form-group">
-                        <input type="text" id="name" name="name" placeholder="Tu nombre" required>
+
+                <form class="form" id="contact-form" novalidate>
+                    <div class="form__row">
+                        <label class="field">
+                            <span>Nombre</span>
+                            <input type="text" name="name" placeholder="Tu nombre" required autocomplete="name">
+                        </label>
+                        <label class="field">
+                            <span>Email</span>
+                            <input type="email" name="email" placeholder="tu@empresa.com" required autocomplete="email">
+                        </label>
                     </div>
-                    <div class="form-group">
-                        <input type="email" id="email" name="email" placeholder="Tu email" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea id="message" name="message" rows="4" placeholder="Tu mensaje..." required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-block">
+                    <label class="field">
+                        <span>Mensaje</span>
+                        <textarea name="message" rows="5" placeholder="Cuéntame sobre la oportunidad…" required></textarea>
+                    </label>
+                    <button type="submit" class="btn btn--primary btn--block">
                         <i class="fas fa-paper-plane"></i> Enviar mensaje
                     </button>
+                    <p class="form__status" id="form-status" role="status"></p>
                 </form>
             </div>
         </section>
-        </main>
-        
-        <footer>
-            <div class="container">
-                <div class="footer-content">
-                    <div class="footer-logo">
-                        <span class="logo">&lt;AnQuiRo/&gt;</span>
-                        <p>Ingeniería en Computación · TEC</p>
-                    </div>
-        
-                    <div class="footer-links">
-                        <a href="#about">Sobre mí</a>
-                        <a href="#projects">Proyectos</a>
-                        <a href="#certifications">Certificaciones</a>
-                        <a href="#skills">Habilidades</a>
-                    </div>
-        
-                    <div class="footer-social">
-                        <a href="mailto:quirosandres230@gmail.com" aria-label="Enviar correo">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                        <a href="https://github.com/AnQuiro20" target="_blank">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://linkedin.com/in/andres-quirós-b769a0366" target="_blank">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="https://www.instagram.com/andresquirosrojas/" target="_blank">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                    </div>
-                </div>
-        
-                <div class="footer-bottom">
-                    <p>&copy; <span id="current-year"></span> Andrés Quirós Rojas.<p>
-                </div>
-            </div>
-        </footer>
-        <!-- EmailJS - AÑADE ESTO JUSTO ANTES DE script.js -->
-        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    </main>
 
-        <script src="script.js"></script>
-        </body>
-        
-        </html>
+    <footer class="footer">
+        <div class="container footer__inner">
+            <p>© <span id="year"></span> Andrés Quirós Rojas · Hecho a mano con HTML, CSS y JavaScript</p>
+            <div class="footer__social">
+                <a href="https://github.com/AnQuiro20" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/andres-quir%C3%B3s-b769a0366" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/andresquirosrojas/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#top" aria-label="Volver arriba"><i class="fas fa-arrow-up"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox de certificados -->
+    <div class="lightbox" id="lightbox" hidden>
+        <button class="lightbox__close" id="lightbox-close" aria-label="Cerrar"><i class="fas fa-xmark"></i></button>
+        <img src="" alt="Certificado" id="lightbox-img">
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -2,7 +2,7 @@
 
 # 💻 Andrés Quirós — Developer Portfolio
 
-### A terminal-inspired portfolio for presenting my work, skills, and experience
+### Personal portfolio — full stack, AI-assisted engineering, and ML
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
@@ -15,16 +15,16 @@
 
 This is my personal developer portfolio, built to present my academic background, technical projects, certifications, and software-engineering interests in one place.
 
-Its visual language is inspired by terminals and development environments, reflecting my interest in programming while keeping the information accessible to recruiters and other engineers.
+It highlights my most recent work (SaaS products built with Next.js, TypeScript, CI quality gates, and AI coding agents driven by custom `AGENTS.md` contracts and skills) alongside earlier compiler, ML, and embedded projects.
 
 ## Features
 
-- responsive layout for desktop and mobile
-- terminal-inspired visual design
-- JavaScript-driven interactions and animations
-- academic-progress indicator
-- dedicated sections for experience, projects, certifications, and skills
-- direct links to GitHub, LinkedIn, and contact channels
+- modern dark design with bento layout, animated hero, and terminal widget
+- featured projects with category filters
+- "How I work" section on AI-agent-assisted engineering
+- live GitHub section (profile stats, contribution chart, latest repositories via the GitHub API)
+- certificate lightbox, academic-progress indicator, and EmailJS contact form
+- responsive, keyboard-accessible, and respects `prefers-reduced-motion`
 
 ## Tech Stack
 
@@ -43,6 +43,7 @@ Mi_portafolio/
 ├── index.html
 ├── styles.css
 ├── script.js
+├── favicon.svg
 ├── foto2.jpeg
 ├── Archivos/
 ├── Certificaciones/
