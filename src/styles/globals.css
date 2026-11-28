@@ -1,0 +1,133 @@
+/* =========================================================
+   Estilos globales: tokens de diseño, reset y base.
+   Los estilos de cada componente viven en su *.module.css.
+   ========================================================= */
+:root {
+  --paper: #e8efe9;
+  --card: #f9fbf8;
+  --white: #ffffff;
+  --ink: #12231f;
+  --ink-2: #44534f;
+  --muted: #6b7a75;
+  --forest: #13453b;
+  --forest-2: #0e362e;
+  --sage: #d3e2d7;
+  --gold: #e9b949;
+  --gold-2: #d9a632;
+  --sky: #2f5bd3;
+  --line: #ccd8cf;
+
+  --font: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  /* Bricolage para el alfabeto latino; Noto Sans KR solo para Hangul. */
+  --font-ko: "Bricolage Grotesque Variable", "Noto Sans KR Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --nav-height: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 8px);
+}
+
+body {
+  font-family: var(--font);
+  font-optical-sizing: auto;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  /* Fondo topográfico: relieve de montaña, muy sutil */
+  background: var(--paper) url("../assets/topo.svg") center top / max(1400px, 100%) auto fixed;
+}
+
+/* El coreano usa una fuente con Hangul y no corta palabras a la mitad. */
+:lang(ko) body {
+  font-family: var(--font-ko);
+  word-break: keep-all;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: rgba(19, 69, 59, 0.08);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: min(1160px, 100% - 3rem);
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 680px) {
+  body {
+    font-size: 16px;
+  }
+
+  .wrap {
+    width: min(1160px, 100% - 2.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
