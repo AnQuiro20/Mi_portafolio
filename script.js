@@ -63,18 +63,10 @@ function initNav() {
 /* ---------- Academic progress ---------- */
 function initProgress() {
     const pct = (COURSES_COMPLETED / COURSES_TOTAL) * 100;
-    const box = $('#progress');
     const fill = $('#progress-fill');
     const value = $('#progress-value');
-    if (!box) return;
-    value.textContent = pct.toFixed(1);
-
-    const io = new IntersectionObserver((entries) => {
-        if (!entries[0].isIntersecting) return;
-        fill.style.width = `${pct}%`;
-        io.disconnect();
-    }, { threshold: 0.4 });
-    io.observe(box);
+    if (value) value.textContent = `${Math.round(pct)}%`;
+    if (fill) requestAnimationFrame(() => { fill.style.width = `${pct}%`; });
 }
 
 /* ---------- Certificates: toggle + lightbox ---------- */
@@ -97,7 +89,7 @@ function initCerts() {
     $$('.cert[data-img]').forEach((c) => {
         c.addEventListener('click', () => {
             img.src = encodeURI(c.dataset.img);
-            img.alt = c.querySelector('span')?.textContent || 'Certificado';
+            img.alt = c.querySelector('span')?.firstChild?.textContent?.trim() || 'Certificado';
             lb.hidden = false;
             document.body.style.overflow = 'hidden';
             $('#lightbox-close').focus();

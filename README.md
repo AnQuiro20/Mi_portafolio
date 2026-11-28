@@ -19,7 +19,7 @@ It highlights my most recent work (SaaS products built with Next.js, TypeScript,
 
 ## Features
 
-- clean, recruiter-focused layout (light theme, single accent color)
+- custom "tropical forest" visual identity with a student-ID hero card
 - featured projects, including Klass with a live demo
 - live GitHub section (contribution chart and latest repositories via the GitHub API)
 - skills table, academic progress, certificate viewer, and EmailJS contact form
