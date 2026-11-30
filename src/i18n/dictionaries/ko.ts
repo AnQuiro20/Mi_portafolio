@@ -5,7 +5,7 @@ const ko: Dictionary = {
     title: "Andrés Quirós Rojas | 컴퓨터공학, 코스타리카 공과대학교",
     description:
       "코스타리카 공과대학교(TEC) 컴퓨터공학과 학생 Andrés Quirós Rojas의 포트폴리오입니다. 웹 개발, 머신러닝, 시스템 프로젝트와 자격증을 소개합니다.",
-    keywords: ["Andrés Quirós", "컴퓨터공학", "TEC", "코스타리카", "포트폴리오", "Next.js", "TypeScript", "Python"],
+    keywords: ["Andrés Quirós", "컴퓨터공학", "TEC", "코스타리카", "포트폴리오", "Next.js", "TypeScript", "Python", "Machine Learning", "IoT"],
   },
   nav: {
     sections: {
@@ -24,7 +24,7 @@ const ko: Dictionary = {
   hero: {
     role: "코스타리카 공과대학교(TEC) 컴퓨터공학과 학생",
     summary:
-      "Next.js와 TypeScript를 활용한 웹 개발, Python 기반 머신러닝, 그리고 컴파일러와 IoT 같은 시스템 분야의 프로젝트를 주로 해 왔습니다. 이곳에 그 작업과 자격증, GitHub 코드를 모아 두었습니다.",
+      "소프트웨어·웹 개발, 데이터와 머신러닝, 컴파일러, 임베디드 시스템 분야의 프로젝트를 해 왔으며, 클라우드와 응용 AI에도 관심이 있습니다. 이곳에 그 작업과 자격증, GitHub 코드를 모아 두었습니다.",
     ctaProjects: "프로젝트 보기",
     ctaCv: "이력서",
     photoAlt: "Andrés Quirós Rojas 사진",
@@ -189,7 +189,7 @@ const ko: Dictionary = {
   about: {
     title: "프로필",
     paragraphs: [
-      "코스타리카 공과대학교(TEC) 컴퓨터공학과 학생입니다. 특히 백엔드와 웹 개발에 관심이 있으며, 컴파일러, API, 웹 애플리케이션, 머신러닝 프로젝트를 진행했습니다.",
+      "코스타리카 공과대학교(TEC) 컴퓨터공학과 학생입니다. 데이터 모델 설계부터 백엔드와 인터페이스 구현, 테스트, 배포 자동화까지 소프트웨어를 처음부터 끝까지 만드는 일을 좋아합니다. 웹 애플리케이션, 컴파일러, 머신러닝, 임베디드 시스템 등 여러 분야를 공부해 왔으며, 프로젝트에 필요한 기술에 맞춰 적응합니다.",
       "이번 학기 프로젝트에서는 사용자 스토리, 기능별 브랜치, pull request, GitHub Actions 기반 지속적 통합으로 작업했습니다. 또한 각 프로젝트의 기준을 정의한 `AGENTS.md`와 skill을 활용해 Claude Code, GitHub Copilot 같은 AI 에이전트와 협업하는 방법을 익혔습니다.",
       "학교에서 배우는 내용을 클라우드, AI, 데이터, 사이버 보안 자격증으로 보완하고 있습니다.",
     ],

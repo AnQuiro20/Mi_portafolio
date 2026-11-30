@@ -5,7 +5,7 @@ const es: Dictionary = {
     title: "Andrés Quirós Rojas | Ingeniería en Computación, TEC",
     description:
       "Portafolio de Andrés Quirós Rojas, estudiante de Ingeniería en Computación en el Tecnológico de Costa Rica. Proyectos de desarrollo web, Machine Learning y sistemas, y certificaciones.",
-    keywords: ["Andrés Quirós", "ingeniería en computación", "TEC", "Costa Rica", "portafolio", "Next.js", "TypeScript", "Python"],
+    keywords: ["Andrés Quirós", "ingeniería en computación", "TEC", "Costa Rica", "portafolio", "Next.js", "TypeScript", "Python", "Machine Learning", "IoT"],
   },
   nav: {
     sections: {
@@ -24,7 +24,7 @@ const es: Dictionary = {
   hero: {
     role: "Estudiante de Ingeniería en Computación, Tecnológico de Costa Rica",
     summary:
-      "Mis proyectos se concentran en desarrollo web con Next.js y TypeScript, Machine Learning con Python y sistemas como compiladores e IoT. Aquí reúno ese trabajo, mis certificaciones y el código en GitHub.",
+      "He trabajado en desarrollo de software y web, datos y Machine Learning, compiladores y sistemas embebidos, y me interesan también el cloud y la IA aplicada. Aquí reúno ese trabajo, mis certificaciones y el código en GitHub.",
     ctaProjects: "Ver proyectos",
     ctaCv: "CV",
     photoAlt: "Foto de Andrés Quirós Rojas",
@@ -217,7 +217,7 @@ const es: Dictionary = {
   about: {
     title: "Perfil",
     paragraphs: [
-      "Soy estudiante de Ingeniería en Computación en el Tecnológico de Costa Rica. Me interesa sobre todo el desarrollo backend y web, y he hecho proyectos de compiladores, APIs, aplicaciones web y Machine Learning.",
+      "Soy estudiante de Ingeniería en Computación en el Tecnológico de Costa Rica. Disfruto construir software de punta a punta: diseñar el modelo de datos, escribir el backend y la interfaz, probarlo y automatizar su entrega. Mi formación ha cubierto varias áreas (aplicaciones web, compiladores, Machine Learning, sistemas embebidos) y me adapto a lo que pida cada proyecto.",
       "En los proyectos de este semestre trabajé con historias de usuario, ramas por funcionalidad, pull requests e integración continua en GitHub Actions. También aprendí a trabajar con agentes de IA como Claude Code y GitHub Copilot, usando archivos `AGENTS.md` y skills que definen los estándares de cada proyecto.",
       "Complemento lo que aprendo en la carrera con certificaciones en cloud, IA, datos y ciberseguridad.",
     ],
