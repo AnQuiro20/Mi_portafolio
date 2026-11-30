@@ -11,7 +11,7 @@ export const SITE = {
 
 export const CONTACT = {
   email: "quirosandres230@gmail.com",
-  linkedin: "https://www.linkedin.com/in/andres-quir%C3%B3s-rojas-b769a0366",
+  linkedin: "https://www.linkedin.com/in/andresquirosrojas",
   github: "https://github.com/AnQuiro20",
   githubLabel: "github.com/AnQuiro20",
 } as const;
