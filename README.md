@@ -89,4 +89,4 @@ que contiene solo el sitio compilado.
 **Andrés Quirós Rojas**
 Estudiante de Ingeniería en Computación — Tecnológico de Costa Rica
 
-[GitHub](https://github.com/AnQuiro20) · [LinkedIn](https://www.linkedin.com/in/andres-quir%C3%B3s-b769a0366) · [Correo](mailto:quirosandres230@gmail.com)
+[GitHub](https://github.com/AnQuiro20) · [LinkedIn](https://www.linkedin.com/in/andres-quir%C3%B3s-rojas-b769a0366) · [Correo](mailto:quirosandres230@gmail.com)

@@ -39,7 +39,7 @@ const ko: Dictionary = {
     cases: {
       klass: {
         name: "Klass",
-        tagline: "중·고등학교와 초등학교를 위한 학사 관리 플랫폼.",
+        tagline: "중·고등학교와 초등학교를 위한 학사 관리 플랫폼, 팀으로 개발.",
         metricLabels: ["ESLint로 import 경계를 검사하는 도메인 모듈", "CI 작업: 품질, 의존성, 시크릿 검사"],
         facts: [
           {
@@ -74,7 +74,7 @@ const ko: Dictionary = {
       },
       vet: {
         name: "동물병원 관리 시스템",
-        tagline: "웹 개발 입문 과목 프로젝트, 2026.",
+        tagline: "웹 개발 입문 과목 팀 프로젝트, 2026.",
         metricLabels: ["역할: 구독자, 수의사, 접수 담당, 고객, SuperAdmin", "Next.js API 엔드포인트", "Playwright E2E 테스트 스펙"],
         facts: [
           {

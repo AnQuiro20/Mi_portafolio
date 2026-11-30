@@ -39,7 +39,7 @@ const pt: Dictionary = {
     cases: {
       klass: {
         name: "Klass",
-        tagline: "Plataforma de gestão escolar para colégios e escolas.",
+        tagline: "Plataforma de gestão escolar para colégios e escolas, desenvolvida em equipe.",
         metricLabels: ["módulos de domínio com limites de importação verificados pelo ESLint", "jobs de CI: qualidade, dependências e segredos"],
         facts: [
           {
@@ -75,7 +75,7 @@ const pt: Dictionary = {
       },
       vet: {
         name: "Gestão veterinária",
-        tagline: "Projeto da disciplina Introdução ao Desenvolvimento Web, 2026.",
+        tagline: "Projeto em equipe da disciplina Introdução ao Desenvolvimento Web, 2026.",
         metricLabels: [
           "perfis: assinante, veterinário, recepção, cliente e SuperAdmin",
           "endpoints de API em Next.js",
